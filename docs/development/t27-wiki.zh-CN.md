@@ -1,5 +1,7 @@
 # T27：人类 Wiki 文章交付与续接
 
+2026-11-30：T27 当前有界自编样例范围验收已完成。最终实现、双端实际阅读/图形发布/取消/回退及限制见 [最终验收](t27-final-acceptance.zh-CN.md)，真实模型记录见 [T27.5](t275-real-generation.zh-CN.md)。以下按日期保存的“未完成”状态为历史，不覆盖本结论。T28 和新版发行单独跟踪。
+
 更新：2026-11-15。跟踪 [Issue #58](https://github.com/KasterMist/repo-knowledge/issues/58)；产品总门禁 [Issue #54](https://github.com/KasterMist/repo-knowledge/issues/54)。T27 尚未整体完成。
 
 | 切片  | 内容                                                   | 状态                                          |

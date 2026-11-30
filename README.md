@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+T27 scoped acceptance completed on 2026-11-30: the development Wiki article reader and bounded generation/publication path are verified on self-authored Windows-native and Remote SSH-to-Linux fixtures, including actual graphical review, cancellation, publication, refresh and rollback. See [final evidence](docs/development/t27-final-acceptance.zh-CN.md). T28 and final distribution remain open; the published M1 package is unchanged. This does not establish large-repository quality or other agent compatibility.
+
 Development core increment: human article-note candidates support explicit review, confirmed publication and monotonic rollback through dedicated APIs. Graphical note editing is not activated yet. Stores containing the new note-history operations require a compatible build even after content rollback; see ADR 0020.
 
 Development increment (2026-11-24): impact review also opens a graphical card-maintenance panel. Edit a selected card or enter its existing, separately confirmed single-card generation flow; a reviewed scope plan is still required. The original JSON report remains available. No automatic generation or publication.
