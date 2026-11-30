@@ -118,6 +118,13 @@ export class WikiReviewWorkbench implements vscode.Disposable {
         busy = true;
         try {
           if (message.action === 'refresh') return await refresh();
+          if (message.action === 'editNote' || message.action === 'resumeNote')
+            return await vscode.commands.executeCommand(
+              message.action === 'editNote'
+                ? 'repoKnowledge.editWikiNote'
+                : 'repoKnowledge.resumeWikiNote',
+              { folder },
+            );
           if (message.action === 'confirm') {
             const result = await confirmation.confirm(
               async (review) =>
@@ -150,7 +157,14 @@ export class WikiReviewWorkbench implements vscode.Disposable {
                         review.itemId,
                         review.token,
                       )
-                    : publication.rollbackWiki(review.itemId, review.token),
+                    : review.operation === 'edit-note' ||
+                        review.operation === 'rollback-note'
+                      ? publication.publishWikiNote(
+                          review.itemId,
+                          review.token,
+                          review.operation === 'rollback-note',
+                        )
+                      : publication.rollbackWiki(review.itemId, review.token),
             );
             if (!(result as { cancelled?: boolean })?.cancelled) {
               this.onWrite();
@@ -162,12 +176,20 @@ export class WikiReviewWorkbench implements vscode.Disposable {
             message.action === 'candidate' &&
             candidates.some((item) => item.id === message.id)
           )
-            render(await publication.previewWikiCreation(message.id));
+            render(
+              candidates.find((item) => item.id === message.id)?.note
+                ? await publication.previewWikiNote(message.id)
+                : await publication.previewWikiCreation(message.id),
+            );
           else if (
             message.action === 'rollback' &&
             history.some((item) => item.id === message.id && item.actionable)
           )
-            render(await publication.previewWikiRollback(message.id));
+            render(
+              history.find((item) => item.id === message.id)?.note
+                ? await publication.previewWikiNote(message.id, true)
+                : await publication.previewWikiRollback(message.id),
+            );
         } catch (error) {
           render(
             undefined,

@@ -1,5 +1,7 @@
 # Repo Wiki 产品前端交付
 
+2026-11-30 T28 收口：图形卡片编辑／草稿恢复／冲突、变化维护入口及人工文章说明编辑／候选找回／独立确认发布／历史回退已交付当前有界范围。两端新增说明实际 GUI 与独立产物核验通过，提交门禁见本 PR；详见[最终记录](../development/t28-final-acceptance.zh-CN.md)。下方旧表保留历史。后续 T21/T22/T23 和发行仍开放，不外推大仓库质量或其他 Agent。
+
 2026-11-30 最新状态：T27 当前有界自编样例范围实现与双端实际图形验收已完成，见 [最终验收](../development/t27-final-acceptance.zh-CN.md)。下方旧进度表和 dated 切片说明保留为历史，不作为当前未完成结论。T28、T21/T22/T23 与新版发行仍开放。
 
 更新：2026-11-18。跟踪 [Issue #54](https://github.com/KasterMist/repo-knowledge/issues/54)。

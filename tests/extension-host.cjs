@@ -432,6 +432,91 @@ exports.run = async function run() {
       id: 'overview',
     });
     assert.equal(initial.preview, false);
+    assert.equal(
+      (await published.handle({ action: 'editNote' })).error,
+      true,
+      'model-authored article notes cannot be rewritten as human notes',
+    );
+    await published.handle({ action: 'article', id: 'cache-module' });
+    const noteEditor = await published.handle({ action: 'editNote' });
+    assert.ok(noteEditor && !noteEditor.error);
+    const noteBody =
+      noteEditor.initialBody + '\n\n人工核对：空字符串必须原样保留。';
+    assert.equal(
+      (
+        await noteEditor.handle({
+          action: 'submit',
+          body: noteBody,
+          reason: '澄清',
+          articleId: 'overview',
+        })
+      ).error,
+      true,
+    );
+    const preview = await noteEditor.handle({
+      action: 'preview',
+      body: noteBody,
+      reason: '',
+    });
+    assert.equal(preview.preview, true);
+    const note = await noteEditor.handle({
+      action: 'submit',
+      body: noteBody,
+      reason: '澄清演示说明',
+    });
+    assert.equal(note.state, 'pending-review');
+    assert.equal(
+      await noteEditor.handle({
+        action: 'submit',
+        body: noteBody,
+        reason: '重复',
+      }),
+      undefined,
+    );
+    noteEditor.close();
+    const resumed = await vscode.commands.executeCommand(
+      'repoKnowledge.resumeWikiNote',
+      roots[0],
+    );
+    assert.equal(resumed.initialBody, noteBody);
+    assert.equal(
+      (await wikiReview.handle({ action: 'refresh' })).candidates,
+      1,
+    );
+    assert.equal(
+      (await wikiReview.handle({ action: 'candidate', id: note.candidateId }))
+        ?.error,
+      undefined,
+    );
+    assert.deepEqual(
+      JSON.parse(await fs.readFile(publishedPath, 'utf8')),
+      snapshot,
+      'editing, preview, candidate save/reopen and review never publish',
+    );
+    snapshot.articles[1].revision++;
+    await fs.writeFile(publishedPath, JSON.stringify(snapshot));
+    assert.equal(
+      (
+        await resumed.handle({
+          action: 'submit',
+          body: noteBody + '再次修改',
+          reason: '旧基线',
+        })
+      ).error,
+      true,
+    );
+    resumed.close();
+    snapshot.articles[1].revision--;
+    await fs.writeFile(publishedPath, JSON.stringify(snapshot));
+    await fs.unlink(
+      path.join(
+        readNode.target.store,
+        'wiki-note-candidates',
+        note.candidateId + '.json',
+      ),
+    );
+    await wikiReview.handle({ action: 'refresh' });
+    await published.handle({ action: 'article', id: 'overview' });
     const evidence = initial.evidence[0];
     const location = await published.handle({
       action: 'evidence',
@@ -530,6 +615,46 @@ exports.run = async function run() {
   await vscode.commands.executeCommand('repoKnowledge.refreshKnowledge');
   const snapshotPath = path.join(readNode.target.store, 'knowledge.json');
   const beforeDraft = await fs.readFile(snapshotPath);
+  const maintenance = await extension.exports.impactPanel.open(
+    readNode.target,
+    {
+      cards: [{ id: 'read-fallback', state: 'current' }],
+      coverageComplete: true,
+    },
+  );
+  assert.equal(
+    await maintenance.handle({ action: 'edit', index: 1 }),
+    undefined,
+  );
+  assert.equal(
+    await maintenance.handle({ action: 'edit', index: 0, command: 'forged' }),
+    undefined,
+  );
+  const maintained = await maintenance.handle({ action: 'edit', index: 0 });
+  assert.equal(
+    maintained.initialBody,
+    JSON.parse(beforeDraft).cards.find((c) => c.id === 'read-fallback').body,
+  );
+  maintained.close();
+  const noMaintenancePlan = await maintenance.handle({
+    action: 'update',
+    index: 0,
+  });
+  assert.equal(noMaintenancePlan.error, true);
+  assert.match(noMaintenancePlan.message, /Plan Knowledge Generation/u);
+  const changedMaintenance = JSON.parse(beforeDraft);
+  changedMaintenance.cards[0].revision++;
+  try {
+    await fs.writeFile(snapshotPath, JSON.stringify(changedMaintenance));
+    assert.match(
+      (await maintenance.handle({ action: 'edit', index: 0 })).message,
+      /知识已变化/u,
+    );
+  } finally {
+    await fs.writeFile(snapshotPath, beforeDraft);
+    maintenance.close();
+  }
+  assert.deepEqual(await fs.readFile(snapshotPath), beforeDraft);
   const draft = await vscode.commands.executeCommand(
     'repoKnowledge.editCard',
     readNode,
@@ -1044,6 +1169,8 @@ exports.run = async function run() {
           'generation form previews two files and refuses changed forms or replaced plans before backend/model access',
           'completed self-authored Wiki candidate opens its own shared cards without changing canonical knowledge or calling a model',
           'read-only Wiki catalog, article, host-routed evidence and invalid article recovery without publication',
+          'human note graphical handler preview/save/reopen, identity refusal, model note refusal, read-only review and stale-base refusal',
+          'impact maintenance pins selected card and refuses injected actions, missing generation plan and stale report before model work',
           'read-only knowledge document and validated source navigation',
           'durable draft, dirty-editor rejection and saved candidate diff without publication',
           'body form draft save, duplicate-save reuse and close/reopen recovery without canonical writes',

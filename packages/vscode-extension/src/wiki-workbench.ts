@@ -160,6 +160,20 @@ export class WikiWorkbench implements vscode.Disposable {
         const message = wikiMessage(value);
         if (!message || disposed || !vscode.workspace.isTrusted) return;
         try {
+          if (message.action === 'review') {
+            if (!published) return;
+            return await vscode.commands.executeCommand(
+              'repoKnowledge.openWikiReview',
+              { folder },
+            );
+          }
+          if (message.action === 'editNote') {
+            if (!published || !current) return;
+            return await vscode.commands.executeCommand(
+              'repoKnowledge.editWikiNote',
+              { folder, articleId: current.id, revision: current.revision },
+            );
+          }
           if (message.action === 'generate') {
             if (!published) return;
             return await vscode.commands.executeCommand(
@@ -250,6 +264,13 @@ export class WikiWorkbench implements vscode.Disposable {
       );
       return { error: true };
     }
+  }
+  async refresh() {
+    await Promise.allSettled(
+      [...this.published.values()].map((session) =>
+        session.handle({ action: 'refresh' }),
+      ),
+    );
   }
   private close() {
     this.revision++;

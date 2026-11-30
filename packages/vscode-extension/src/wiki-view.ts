@@ -9,9 +9,14 @@ export function wikiMessage(value: unknown) {
     keys = Object.keys(data).sort().join(',');
   if (
     keys === 'action' &&
-    (data.action === 'refresh' || data.action === 'generate')
+    (data.action === 'refresh' ||
+      data.action === 'generate' ||
+      data.action === 'editNote' ||
+      data.action === 'review')
   )
-    return { action: data.action as 'refresh' | 'generate' };
+    return {
+      action: data.action as 'refresh' | 'generate' | 'editNote' | 'review',
+    };
   if (
     keys === 'action,id' &&
     data.action === 'article' &&
@@ -44,6 +49,8 @@ const generate = document.getElementById('generate');
 if(generate?.dataset?.action === 'generate') generate.addEventListener('click',()=>api.postMessage({action:'generate'}));
 document.querySelectorAll('button[data-article]').forEach(button => button.addEventListener('click', () => api.postMessage({ action: 'article', id: button.dataset.article })));
 document.querySelectorAll('button[data-card]').forEach(button => button.addEventListener('click', () => api.postMessage({ action: 'evidence', cardId: button.dataset.card, index: Number(button.dataset.index), revision: button.dataset.revision })));
+document.getElementById('edit-note')?.addEventListener('click',()=>api.postMessage({action:'editNote'}));
+document.getElementById('review-wiki')?.addEventListener('click',()=>api.postMessage({action:'review'}));
 const search = document.getElementById('wiki-search');
 if (typeof search?.value === 'string') search.addEventListener('input', () => {
   const query = search.value.trim().toLocaleLowerCase();
@@ -84,7 +91,7 @@ export function wikiHtml(
       unavailable: '卡片引用已变化或缺失，部分源码不可核验',
       unchecked: '尚无可核验的源码引用',
     }[view.sourceFreshness];
-    content = `<h1>${e(view.article.title)}</h1><p>文章 r${view.article.revision} · ${e(view.article.language)} · ${e(state)}</p>${view.needsReview ? '<p class="warning">引用需复核；未替换成新版卡片正文。</p>' : ''}`;
+    content = `<h1>${e(view.article.title)}</h1>${published ? '<button id="review-wiki" type="button">审阅候选与历史</button>' : ''}${published && view.sections.some((s) => s.blocks.some((b) => b.type === 'note' && b.author === 'human')) ? '<button id="edit-note" type="button">编辑人工说明</button>' : ''}<p>文章 r${view.article.revision} · ${e(view.article.language)} · ${e(state)}</p>${view.needsReview ? '<p class="warning">引用需复核；未替换成新版卡片正文。</p>' : ''}`;
     for (const section of view.sections) {
       content += `<section id="section-${e(section.id)}"><h2>${e(section.title)}</h2>`;
       for (const block of section.blocks) {

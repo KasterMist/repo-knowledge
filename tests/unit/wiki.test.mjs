@@ -79,6 +79,9 @@ test('reviewed note publication and monotonic rollback preserve facts and retain
       reason: '澄清',
     };
     const candidate = await new WikiNoteCandidates(knowledge).save(request);
+    const { wikiReviewLists } =
+      await import('../../packages/vscode-extension/dist/wiki-review-lists.js');
+    assert.equal((await wikiReviewLists(knowledge)).candidates[0].note, true);
     const review = await p.previewWikiNote(candidate.candidateId);
     await assert.rejects(
       p.publishWikiNote(candidate.candidateId, 'wrong'),
@@ -86,6 +89,12 @@ test('reviewed note publication and monotonic rollback preserve facts and retain
     );
     const result = await p.publishWikiNote(candidate.candidateId, review.token);
     assert.equal(result.revision, 2);
+    assert.equal((await wikiReviewLists(knowledge)).candidates.length, 0);
+    assert.equal((await wikiReviewLists(knowledge)).history[0].note, true);
+    assert.equal(
+      (await wikiReviewLists(knowledge)).history[0].actionable,
+      true,
+    );
     await unlink(join(f.store, 'history', result.transactionId, 'committed'));
     assert.equal(
       (await p.history()).find(
@@ -107,6 +116,9 @@ test('reviewed note publication and monotonic rollback preserve facts and retain
       snapshot.articles[0].sections[0].blocks[1].body,
     );
     assert.deepEqual(current.cards, snapshot.cards);
+    const inventory = await wikiReviewLists(knowledge);
+    assert.equal(inventory.candidates.length, 0);
+    assert.ok(inventory.history.every((entry) => entry.actionable === false));
     assert.equal(
       (await p.history()).filter((h) => h.state === 'committed').length,
       2,

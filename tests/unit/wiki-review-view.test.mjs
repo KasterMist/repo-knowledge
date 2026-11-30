@@ -77,3 +77,10 @@ test('refresh is read-only allowlisted and inverse history is not a rollback tar
   assert.match(html, /remove-wiki/u);
   assert.doesNotMatch(html, /data-action="rollback"/u);
 });
+
+test('note navigation accepts fixed actions only, without client identity or paths', () => {
+  for (const action of ['editNote', 'resumeNote']) {
+    assert.equal(wikiReviewMessage({ action }).action, action);
+    assert.equal(wikiReviewMessage({ action, articleId: 'forged' }), undefined);
+  }
+});

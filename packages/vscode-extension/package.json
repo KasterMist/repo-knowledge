@@ -25,6 +25,16 @@
   "contributes": {
     "commands": [
       {
+        "command": "repoKnowledge.editWikiNote",
+        "title": "Repo Knowledge: Edit Human Wiki Note",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "repoKnowledge.resumeWikiNote",
+        "title": "Repo Knowledge: Resume Human Wiki Note Candidate",
+        "icon": "$(edit)"
+      },
+      {
         "command": "repoKnowledge.editCardBody",
         "title": "Repo Knowledge: Edit Card Body",
         "icon": "$(edit)"
