@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { randomBytes } from 'node:crypto';
 import type { KnowledgeTarget } from './workbench.js';
 import { impactAction, impactHtml } from './impact-view.js';
+import { matchWorkspaceRoot } from './workspace-root.js';
 export class ImpactPanel implements vscode.Disposable {
   private readonly panels = new Set<vscode.WebviewPanel>();
   private readonly listeners: vscode.Disposable[];
@@ -21,8 +22,9 @@ export class ImpactPanel implements vscode.Disposable {
     },
   ) {
     if (!vscode.workspace.isTrusted) return;
-    const folder = vscode.workspace.getWorkspaceFolder(
-      target.uriForFile(target.root),
+    const folder = await matchWorkspaceRoot(
+      vscode.workspace.workspaceFolders ?? [],
+      target.root,
     );
     if (!folder)
       throw new Error('Report repository is no longer in this workspace.');
