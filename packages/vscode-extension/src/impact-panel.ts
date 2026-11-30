@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { randomBytes } from 'node:crypto';
 import type { KnowledgeTarget } from './workbench.js';
 import { impactAction, impactHtml } from './impact-view.js';
+import { matchWorkspaceRoot } from './workspace-root.js';
 export class ImpactPanel implements vscode.Disposable {
   private readonly panels = new Set<vscode.WebviewPanel>();
   private readonly listeners: vscode.Disposable[];
@@ -21,8 +22,9 @@ export class ImpactPanel implements vscode.Disposable {
     },
   ) {
     if (!vscode.workspace.isTrusted) return;
-    const folder = vscode.workspace.getWorkspaceFolder(
-      target.uriForFile(target.root),
+    const folder = await matchWorkspaceRoot(
+      vscode.workspace.workspaceFolders ?? [],
+      target.root,
     );
     if (!folder)
       throw new Error('Report repository is no longer in this workspace.');
@@ -40,7 +42,7 @@ export class ImpactPanel implements vscode.Disposable {
       randomBytes(16).toString('hex'),
     );
     let busy = false;
-    const listener = panel.webview.onDidReceiveMessage(async (value) => {
+    const handle = async (value: unknown) => {
       if (busy || !this.panels.has(panel) || !vscode.workspace.isTrusted)
         return;
       const action = impactAction(value, report.cards.length);
@@ -52,7 +54,7 @@ export class ImpactPanel implements vscode.Disposable {
           throw Error('知识已变化，请重新审阅变化报告。');
         if (!this.panels.has(panel) || !vscode.workspace.isTrusted) return;
         const cardId = report.cards[action.index]!.id;
-        await vscode.commands.executeCommand(
+        return await vscode.commands.executeCommand(
           action.action === 'edit'
             ? 'repoKnowledge.editCardBody'
             : 'repoKnowledge.generateKnowledgeUpdate',
@@ -60,16 +62,21 @@ export class ImpactPanel implements vscode.Disposable {
         );
       } catch (error) {
         message = error instanceof Error ? error.message : '无法打开维护操作';
+        return { error: true, message };
       } finally {
         busy = false;
         if (this.panels.has(panel))
           await panel.webview.postMessage({ type: 'result', message });
       }
+    };
+    const listener = panel.webview.onDidReceiveMessage((value) => {
+      void handle(value);
     });
     panel.onDidDispose(() => {
       listener.dispose();
       this.panels.delete(panel);
     });
+    return { handle, close: () => panel.dispose() };
   }
   private close() {
     for (const panel of this.panels) panel.dispose();

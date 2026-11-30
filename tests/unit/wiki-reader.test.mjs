@@ -377,3 +377,50 @@ test('published page is labelled separately and empty catalog suggests reviewed 
   assert.doesNotMatch(html, /未发布文章预览/u);
   assert.match(html, /&lt;repo&gt;/u);
 });
+
+test('published note editing is host-selected and unavailable on preview/model-only pages', async () => {
+  const f = await fixture();
+  try {
+    const { reader } = await setup(f);
+    const catalog = reader.catalog();
+    const human = await reader.read('cache-module');
+    const model = await reader.read('overview');
+    assert.match(
+      wikiHtml(
+        catalog,
+        human,
+        'root',
+        'native',
+        'a'.repeat(32),
+        '',
+        false,
+        true,
+      ),
+      /id="edit-note"/u,
+    );
+    assert.doesNotMatch(
+      wikiHtml(catalog, human, 'root', 'native', 'a'.repeat(32)),
+      /id="edit-note"/u,
+    );
+    assert.doesNotMatch(
+      wikiHtml(
+        catalog,
+        model,
+        'root',
+        'native',
+        'a'.repeat(32),
+        '',
+        false,
+        true,
+      ),
+      /id="edit-note"/u,
+    );
+    for (const action of ['editNote', 'review']) {
+      assert.equal(wikiMessage({ action }).action, action);
+      assert.equal(wikiMessage({ action, articleId: 'forged' }), undefined);
+      assert.equal(wikiMessage({ action, command: 'exec' }), undefined);
+    }
+  } finally {
+    await f.cleanup();
+  }
+});

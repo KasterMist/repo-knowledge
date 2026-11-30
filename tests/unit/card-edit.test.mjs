@@ -67,3 +67,35 @@ test('preview accepts bounded body without a save reason and never enables sourc
   assert.match(html, /<strong>正文<\/strong>/u);
   assert.doesNotMatch(html, /<img|<a|command:/u);
 });
+
+// The note form cannot submit card draft actions or client-supplied identities.
+test('human note form enforces its narrower bound and escapes note bodies', async () => {
+  const { noteEditMessage } =
+    await import('../../packages/vscode-extension/dist/card-edit-view.js');
+  for (const value of [
+    { action: 'saveDraft', body: 'x', reason: 'r' },
+    { action: 'submit', body: 'x'.repeat(8001), reason: 'r' },
+    { action: 'submit', body: 'x', reason: 'r', articleId: 'forged' },
+    { action: 'submit', body: 'x', reason: 'r', baseSnapshot: 'forged' },
+  ])
+    assert.equal(noteEditMessage(value), undefined);
+  assert.equal(
+    noteEditMessage({ action: 'preview', body: 'x', reason: '' }).action,
+    'preview',
+  );
+  const html = cardEditHtml(
+    {
+      title: '人工说明',
+      revision: 1,
+      body: '</textarea><script>bad()</script>',
+    },
+    'root',
+    'a'.repeat(32),
+    '',
+    true,
+  );
+  assert.match(html, /编辑人工文章说明/u);
+  assert.match(html, /maxlength="8000"/u);
+  assert.match(html, /id="saveDraft" hidden disabled/u);
+  assert.doesNotMatch(html, /<script>bad/u);
+});

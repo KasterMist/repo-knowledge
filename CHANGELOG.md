@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Complete the bounded T28 graphical maintenance workflow: human article-note body/Markdown preview, immutable saved-candidate reopening, explicit difference review, separate native publication confirmation, reader/list refresh and monotonic note rollback. Preserve shared facts, attribution and references, reject stale bases and client identity injection. Self-authored Windows-native and Remote SSH note acceptance is recorded separately from packaged-host automation; no model calls or new distribution. Existing card draft/conflict and impact-maintenance paths remain guarded. See `docs/development/t28-final-acceptance.zh-CN.md`.
+
 - Add core-only reviewed Wiki migration and joint article/card transactions under the existing writer lock. Retain raw-byte backups, v3 journals and article exports; revalidate old candidates explicitly after migration, reserve retired IDs, block rollback across later commits and recover prepared markers without rewriting knowledge. Editor/CLI activation remains deferred (ADR 0018).
 
 - Prepare explicitly opted-in canonical v2 core compatibility with shared snapshot validation for card writers, history and rollback/recovery. Preserve article values, human note whitespace and pinned references; reject hidden article/format changes in card-only journals. Default editor/CLI stay v1. Reviewed migration, joint Wiki publication and user activation remain pending (ADR 0017).
