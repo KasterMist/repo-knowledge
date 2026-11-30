@@ -1,5 +1,7 @@
 # Repo Wiki 产品前端交付
 
+2026-11-30 最新状态：T27 当前有界自编样例范围实现与双端实际图形验收已完成，见 [最终验收](../development/t27-final-acceptance.zh-CN.md)。下方旧进度表和 dated 切片说明保留为历史，不作为当前未完成结论。T28、T21/T22/T23 与新版发行仍开放。
+
 更新：2026-11-18。跟踪 [Issue #54](https://github.com/KasterMist/repo-knowledge/issues/54)。
 
 原需求包含人类 Wiki 和 Agent 卡片的完整前端。T11 的源码范围树、T14 的命令向导是底层阶段成果，不能替代文章目录、阅读器和统一生成界面。以下工作包成为 T23 发布候选之前的明确门禁，不覆盖旧验收结果。
