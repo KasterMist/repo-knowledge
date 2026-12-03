@@ -1,0 +1,75 @@
+import { matchWorkspaceRoot } from './workspace-root.js';
+import * as vscode from 'vscode';
+import { join } from 'node:path';
+import { antigravityConfiguration, nodeCommand } from './host.js';
+import type { ResolveTarget } from './workbench.js';
+export class AntigravityWorkbench implements vscode.Disposable {
+  private readonly registration: vscode.Disposable;
+  constructor(resolve: ResolveTarget, extensionPath: string) {
+    this.registration = vscode.commands.registerCommand(
+      'repoKnowledge.antigravitySetup',
+      async (node?: { folder?: vscode.WorkspaceFolder }) => {
+        if (!vscode.workspace.isTrusted) return;
+        try {
+          const target = await resolve(node?.folder);
+          if (!target) return;
+          await target.knowledge.snapshot();
+          const folder = await matchWorkspaceRoot(
+            vscode.workspace.workspaceFolders ?? [],
+            target.root,
+          );
+          if (!folder) throw new Error('Workspace changed.');
+          const configurationSettings = vscode.workspace.getConfiguration(
+            'repoKnowledge',
+            folder.uri,
+          );
+          const host =
+            vscode.env.remoteName === 'ssh-remote' ? 'ssh-remote' : 'native';
+          const command = nodeCommand(
+            configurationSettings.get<string>('nodeExecutable', 'node'),
+            host === 'ssh-remote',
+            process.execPath,
+          );
+          const configuration = antigravityConfiguration(
+            command,
+            join(extensionPath, 'dist/server.cjs'),
+            target.root,
+            target.store,
+          );
+          await vscode.window.showTextDocument(
+            await vscode.workspace.openTextDocument({
+              language: 'markdown',
+              content: [
+                '# Connect Google Antigravity / 连接 Antigravity',
+                `执行宿主：${host} · ${process.platform}`,
+                '在 Antigravity Settings → Customization 查看当前有效 MCP 配置。1.13.0 随包说明支持项目 .agents/mcp_config.json 或全局 ~/.gemini/config/mcp_config.json。将以下 repo_knowledge 成员合并到已有 mcpServers，保留其他服务；不要整体覆盖原配置。此命令只预览，不改配置、不调用模型。',
+                '```json\n' + configuration + '```',
+                host === 'ssh-remote'
+                  ? '以上路径全在 Linux SSH 宿主。仅接入运行于同一主机的 Antigravity MCP 后端；若后端在 Windows，不可粘贴这些路径。配置后须实际调用验证，不从远端扩展安装状态推断后端位置。'
+                  : '以上路径属于本机。外部 Node 必须可用，nodeExecutable 可设绝对路径；扩展或 VS Code Server 升级后重新生成配置。',
+                '保存后在 Antigravity 刷新 MCP／重载窗口，新建会话明确请求实际调用 get_knowledge_status、search_knowledge、read_knowledge。核对 repository.id、修订、stale 和证据。propose_knowledge_update 仅保存建议，仍须在 Repo Knowledge 审阅并单独确认发布。',
+                '当前 MCP 共享已发布卡片与源码证据；尚不提供完整 Wiki 文章／人工说明检索，也不接管 Antigravity 对话或调用其模型生成 Wiki。生成后端仍为现有 Codex 适配器。',
+                '官方资料：https://antigravity.google/docs/mcp?tab=ide',
+              ].join('\n\n'),
+            }),
+          );
+          return {
+            configuration,
+            host: host,
+            repository: target.root,
+          };
+        } catch (error) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Cannot prepare Antigravity setup';
+          void vscode.window.showErrorMessage('Repo Knowledge: ' + message);
+          return { error: true, message };
+        }
+      },
+    );
+  }
+  dispose() {
+    this.registration.dispose();
+  }
+}

@@ -94,3 +94,31 @@ export function nodeCommand(
   // Remote extension hosts already run a real Node binary; no remote npm/system install is needed.
   return remote && configured === 'node' ? executable : configured;
 }
+
+export function antigravityConfiguration(
+  command: string,
+  server: string,
+  repository: string,
+  store: string,
+) {
+  if (
+    [command, server, repository, store].some(
+      (value) => !value.trim() || value.includes('\0'),
+    )
+  )
+    throw new Error('MCP command and paths must be nonempty.');
+  return (
+    JSON.stringify(
+      {
+        mcpServers: {
+          repo_knowledge: {
+            command,
+            args: [server, '--repository', repository, '--store', store],
+          },
+        },
+      },
+      null,
+      2,
+    ) + '\n'
+  );
+}

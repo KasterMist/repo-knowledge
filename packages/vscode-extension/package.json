@@ -25,6 +25,19 @@
   "contributes": {
     "commands": [
       {
+        "command": "repoKnowledge.prepareAntigravityWiki",
+        "title": "Repo Knowledge: Prepare Antigravity Wiki Task"
+      },
+      {
+        "command": "repoKnowledge.importAntigravityWiki",
+        "title": "Repo Knowledge: Import Antigravity Wiki Result"
+      },
+      {
+        "command": "repoKnowledge.antigravitySetup",
+        "title": "Repo Knowledge: Show Antigravity MCP Setup",
+        "icon": "$(plug)"
+      },
+      {
         "command": "repoKnowledge.editWikiNote",
         "title": "Repo Knowledge: Edit Human Wiki Note",
         "icon": "$(edit)"

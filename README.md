@@ -1,5 +1,9 @@
 # Repo Knowledge
 
+Antigravity generation handoff is now available: prepare a source-confirmed task, run it in Antigravity chat, then import bounded JSON through existing Wiki candidate/evidence guards. This is manual handoff, not an automatic generation API; real Antigravity generation/SSH acceptance remains pending.
+
+Antigravity development integration: the home/Show Antigravity MCP Setup command previews standard MCP JSON for the selected host/repository. Shared card retrieval and pending update proposals reuse the same canonical store. This does not add an Antigravity generation backend or full article tools; real Antigravity conversation/SSH acceptance remains unverified. See [guide](docs/user/antigravity.zh-CN.md).
+
 2026-12-03 closeout (no release): bounded evaluation found explicit retrieval useful but no natural/reuse tool calls in the new Windows sample. Isolated Windows/Linux old-package replacement, uninstall/reinstall and external-data retention passed; both packages still use version 0.1.0, so a new-version upgrade remains unverified. See [evidence](docs/development/t21-t22-closeout.zh-CN.md).
 
 T27 scoped acceptance completed on 2026-11-30: the development Wiki article reader and bounded generation/publication path are verified on self-authored Windows-native and Remote SSH-to-Linux fixtures, including actual graphical review, cancellation, publication, refresh and rollback. See [final evidence](docs/development/t27-final-acceptance.zh-CN.md). Final distribution remains open; the published M1 package is unchanged. This does not establish large-repository quality or other agent compatibility.
