@@ -1,5 +1,9 @@
 # Repo Knowledge
 
+已补 Antigravity 生成交接：主页准备经源码确认的任务，在 Antigravity 聊天生成后导回 JSON，复用 Wiki 候选及证据校验。当前需手动发送任务／保存结果，不是一键后台调用；真实 Antigravity 生成及其 SSH 后端验收仍待完成。
+
+Antigravity 接入开发：新增主页“连接 Antigravity”及 Show Antigravity MCP Setup，按选定宿主／仓库预览标准 JSON，共享正式卡片和待审阅修改建议；不自动改配置。完整文章检索、Antigravity 生成后端及其真实对话／SSH 后端验收尚未完成。见[指南](docs/user/antigravity.zh-CN.md)。
+
 2026-12-03 收尾（不发行）：T21 本机四组实际评估已完成，显式检索取得人工理由，但自然／独立会话组未调用知识工具，不保证自动学习。T22 两端隔离旧包替换／卸载／重装／外部数据保留通过；同为0.1.0，不宣称新版本号升级。Linux同协议四组、新版本升级及发行候选仍未验证。详见[收尾证据](docs/development/t21-t22-closeout.zh-CN.md)。
 
 T27 当前范围于 2026-11-30 验收完成：开发版文章阅读与有界生成/发布路径已在 Windows 原生及 Remote SSH 到 Linux 的自编夹具验证，包含实际图形审阅、取消、发布、刷新与回退。见[最终证据](docs/development/t27-final-acceptance.zh-CN.md)。最终发行仍待完成，公开 M1 包未更新；不据此宣称大仓库质量或其他 Agent 兼容。

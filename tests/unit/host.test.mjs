@@ -118,3 +118,36 @@ test('VS Code internal user-data storage is native-path backed while virtual fol
   input.folder.scheme = 'vscode-userdata';
   assert.throws(() => resolveHost(input));
 });
+
+test('Antigravity standard MCP JSON preserves Unicode and shell metacharacters as argv data', async () => {
+  const { antigravityConfiguration } =
+    await import('../../packages/vscode-extension/dist/host.js');
+  for (const base of ['C:\\知识 空格\\quote"$`', '/srv/知识 空格']) {
+    const config = JSON.parse(
+      antigravityConfiguration(
+        'node',
+        base + '/server.cjs',
+        base + '/repo',
+        base + '/store',
+      ),
+    );
+    assert.deepEqual(config, {
+      mcpServers: {
+        repo_knowledge: {
+          command: 'node',
+          args: [
+            base + '/server.cjs',
+            '--repository',
+            base + '/repo',
+            '--store',
+            base + '/store',
+          ],
+        },
+      },
+    });
+  }
+  assert.throws(() => antigravityConfiguration('', 'server', 'repo', 'store'));
+  assert.throws(() =>
+    antigravityConfiguration('node', 'server\0bad', 'repo', 'store'),
+  );
+});

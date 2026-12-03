@@ -257,6 +257,26 @@ exports.run = async function run() {
   const guide = vscode.window.activeTextEditor?.document.getText() ?? '';
   assert.match(guide, /\[mcp_servers.repo_knowledge\]/u);
   assert.match(guide, /server\.cjs/u);
+  const antigravitySetup = await vscode.commands.executeCommand(
+    'repoKnowledge.antigravitySetup',
+  );
+  assert.equal(
+    antigravitySetup.host,
+    vscode.env.remoteName ? 'ssh-remote' : 'native',
+  );
+  const antigravityConfig = JSON.parse(antigravitySetup.configuration);
+  assert.equal(
+    antigravityConfig.mcpServers.repo_knowledge.args[2],
+    antigravitySetup.repository,
+  );
+  assert.match(
+    vscode.window.activeTextEditor.document.getText(),
+    /mcpServers/u,
+  );
+  assert.match(
+    vscode.window.activeTextEditor.document.getText(),
+    /propose_knowledge_update/u,
+  );
   const diagnostics = await vscode.commands.executeCommand(
     'repoKnowledge.diagnostics',
   );
@@ -272,6 +292,17 @@ exports.run = async function run() {
 
   const workbench = extension.exports.workbench;
   const roots = await workbench.cards.getChildren();
+  const missingAntigravityTask = await vscode.commands.executeCommand(
+    'repoKnowledge.prepareAntigravityWiki',
+    roots[0],
+  );
+  assert.equal(missingAntigravityTask.error, true);
+  assert.match(missingAntigravityTask.message, /generation plan/u);
+  const missingAntigravityImport = await vscode.commands.executeCommand(
+    'repoKnowledge.importAntigravityWiki',
+    roots[0],
+  );
+  assert.equal(missingAntigravityImport.error, true);
   const noPlan = await vscode.commands.executeCommand(
     'repoKnowledge.generateKnowledge',
     roots[0],

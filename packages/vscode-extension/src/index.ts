@@ -1,3 +1,5 @@
+import { AntigravityGenerationWorkbench } from './antigravity-generation.js';
+import { AntigravityWorkbench } from './antigravity-workbench.js';
 import { CardMergeWorkbench } from './card-merge-workbench.js';
 // Extension activation, UI and packaging are introduced in M1 / T07.
 import * as vscode from 'vscode';
@@ -88,6 +90,12 @@ export function activate(context: vscode.ExtensionContext) {
     };
   };
   const workbench = new KnowledgeWorkbench(selected);
+  context.subscriptions.push(
+    new AntigravityGenerationWorkbench(selected, workbench),
+  );
+  context.subscriptions.push(
+    new AntigravityWorkbench(selected, context.extensionPath),
+  );
   context.subscriptions.push(workbench);
   context.subscriptions.push(
     new CardEditWorkbench(selected, () => workbench.refresh()),
