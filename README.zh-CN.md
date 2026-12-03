@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+2026-12-03 收尾（不发行）：T21 本机四组实际评估已完成，显式检索取得人工理由，但自然／独立会话组未调用知识工具，不保证自动学习。T22 两端隔离旧包替换／卸载／重装／外部数据保留通过；同为0.1.0，不宣称新版本号升级。Linux同协议四组、新版本升级及发行候选仍未验证。详见[收尾证据](docs/development/t21-t22-closeout.zh-CN.md)。
+
 T27 当前范围于 2026-11-30 验收完成：开发版文章阅读与有界生成/发布路径已在 Windows 原生及 Remote SSH 到 Linux 的自编夹具验证，包含实际图形审阅、取消、发布、刷新与回退。见[最终证据](docs/development/t27-final-acceptance.zh-CN.md)。最终发行仍待完成，公开 M1 包未更新；不据此宣称大仓库质量或其他 Agent 兼容。
 
 T28 开发版：人工文章说明现支持图形编辑／Markdown 预览、持久候选找回、差异审阅、独立原生确认发布及单调修订回退。Windows 原生与 Remote SSH 的自编说明链路已通过；最终 PR 检查另记。见[验收记录](docs/development/t28-final-acceptance.zh-CN.md)和[使用手册](docs/user/wiki-note-editing.zh-CN.md)。卡片草稿／冲突及变化维护入口仍可使用。含新说明历史操作的存储即使回退正文，也须使用兼容构建，详见 ADR 0020。
