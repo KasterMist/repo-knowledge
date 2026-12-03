@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+2026-12-03 closeout (no release): bounded evaluation found explicit retrieval useful but no natural/reuse tool calls in the new Windows sample. Isolated Windows/Linux old-package replacement, uninstall/reinstall and external-data retention passed; both packages still use version 0.1.0, so a new-version upgrade remains unverified. See [evidence](docs/development/t21-t22-closeout.zh-CN.md).
+
 T27 scoped acceptance completed on 2026-11-30: the development Wiki article reader and bounded generation/publication path are verified on self-authored Windows-native and Remote SSH-to-Linux fixtures, including actual graphical review, cancellation, publication, refresh and rollback. See [final evidence](docs/development/t27-final-acceptance.zh-CN.md). Final distribution remains open; the published M1 package is unchanged. This does not establish large-repository quality or other agent compatibility.
 
 T28 development: human article notes now have graphical editing/Markdown preview, durable candidate reopening, difference review, independent native publication confirmation and monotonic rollback. Windows-native and Remote SSH note flows are verified on self-authored fixtures; final PR checks are tracked separately. See [acceptance](docs/development/t28-final-acceptance.zh-CN.md) and [user guide](docs/user/wiki-note-editing.zh-CN.md). Card draft/conflict and impact-maintenance workflows remain available. Stores containing the new note-history operations require a compatible build even after content rollback; see ADR 0020.

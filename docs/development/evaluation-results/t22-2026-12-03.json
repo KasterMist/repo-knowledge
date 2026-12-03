@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "records": [
+    {
+      "schemaVersion": 1,
+      "platform": "win32",
+      "oldVsixSha256": "b2c10ce88485abdaf43d5a7d323b59e712ef59df5c55bd3aa233a6960cb92745",
+      "newVsixSha256": "3e31816916cad90b53ee890f13a39794758af528b336ffe56ba4341e0bc5c5a7",
+      "oldInstalled": true,
+      "developmentReplacementInstalled": true,
+      "differentBinary": true,
+      "uninstalled": true,
+      "reinstalled": true,
+      "externalKnowledgeUnchanged": true,
+      "userSettingsUnchanged": true,
+      "sameProductVersionReplacement": true,
+      "modelRequests": 0,
+      "activationTested": false
+    },
+    {
+      "schemaVersion": 1,
+      "platform": "linux",
+      "oldVsixSha256": "b2c10ce88485abdaf43d5a7d323b59e712ef59df5c55bd3aa233a6960cb92745",
+      "newVsixSha256": "3e31816916cad90b53ee890f13a39794758af528b336ffe56ba4341e0bc5c5a7",
+      "oldInstalled": true,
+      "developmentReplacementInstalled": true,
+      "differentBinary": true,
+      "uninstalled": true,
+      "reinstalled": true,
+      "externalKnowledgeUnchanged": true,
+      "userSettingsUnchanged": true,
+      "sameProductVersionReplacement": true,
+      "modelRequests": 0,
+      "activationTested": false
+    }
+  ]
+}
