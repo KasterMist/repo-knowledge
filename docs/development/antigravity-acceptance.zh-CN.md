@@ -1,5 +1,7 @@
 # Antigravity 真实闭环验收续接
 
+最新补充：官方 VS Code 聊天在 Remote SSH 自编演示中的实际完整 Wiki／人工说明读取已取得界面工具详情，见[2026-12-04记录](antigravity-ide-acceptance.zh-CN.md)。CLI自动生成后端已在[PR #83](https://github.com/KasterMist/repo-knowledge/pull/83)合并；下方“未新增适配器／聊天未验收”等内容是此前后台阶段的历史边界。图形生成交接与Windows原生仍待验收。
+
 ## 当前结论：29 服务器后台闭环通过
 
 2026-12-04，维护者完成服务器 CLI 登录后，已使用官方 `agy 1.5.20`／`gemini-4-neon-low` 完成：实际 MCP 读取 → 真实 Wiki／卡片生成 → 原始 packet 校验导回 → 独立审阅 → 专用自编库确认发布 → 新对话实际 MCP 读取新卡片。全部通过后台 SSH 子进程执行，没有操作桌面。**这是 CLI＋本插件核心的有界验收，不是 Antigravity VS Code 聊天／图形交接流程验收，也未新增一键后台生成适配器。** Windows 仍待登录和真实验收。

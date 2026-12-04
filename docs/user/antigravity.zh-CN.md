@@ -1,5 +1,7 @@
 # Antigravity MCP 接入（开发版）
 
+最新界面实测：官方 VS Code 聊天宿主1.14.0在Remote SSH自编演示中实际调用 status／search_wiki／read_wiki_article，取得正式文章r3、人工说明和current证据，见[验收](../development/antigravity-ide-acceptance.zh-CN.md)。初始会话仍出现过未暴露，不能保证首轮发现；应核对实际工具详情，不能只看安装状态、服务列表或模型自述。官方生成聊天／图形导回和Windows原生不在本次通过范围。
+
 最新开发增量：生成面板已接入自动 Antigravity CLI Wiki＋卡片后端，不再必须手动交接，见[使用与限制](antigravity-backend.zh-CN.md)。以下手工交接仍作为独立备用入口保留。CLI后端与官方VS Code聊天不同，后者实际MCP调用仍未验收。
 
 最新实测（2026-12-04）：29服务器官方 CLI 1.5.20 已完成后台实际读取→生成1篇2卡→候选校验→独立审阅发布自编库→新对话读回；见[实测与限制](../development/antigravity-acceptance.zh-CN.md)。VS Code 聊天与图形交接并未由该后台验收替代，Windows仍待验收。现有生成入口仍是手工交接，不会自动启动 agy。

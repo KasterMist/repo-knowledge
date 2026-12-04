@@ -26,6 +26,6 @@ Remote SSH 的 CLI、登录、模型请求和存储均在 Linux 宿主。本插�
 
 共享 MCP 配置仍见[接入指南](antigravity.zh-CN.md)。本次 CLI 真实生成不能代替官方 VS Code 聊天实际调用验收。已准备隔离 Linux CI 的官方 1.13.0 安装／激活共存检查，不会启动用户桌面的测试窗口；它不登录、不向模型发送提示，不能证明聊天消费了 MCP。
 
-要完成真实聊天验收，仍需在官方插件新对话观察一次实际工具调用。随包 README 未提供公开的外部聊天发送 API；不调用私有命令或读取私有聊天数据库来绕过它。该项保持未完成，避免把后台 CLI 或共存测试冒充官方聊天成功。
+已在官方聊天宿主1.14.0的Remote SSH自编演示中展开实际 status／search_wiki／read_wiki_article 参数与返回，见[界面验收](../development/antigravity-ide-acceptance.zh-CN.md)。这补齐了实际聊天读取证据，初始未暴露和首轮可靠性限制仍保留。官方聊天生成／图形导回未由该读取验收替代。没有调用私有命令或读取私有聊天数据库，也不把后台 CLI 或共存测试冒充聊天成功。
 
 官方接口：[headless](https://antigravity.google/docs/cli/headless/)、[CLI 设置](https://antigravity.google/docs/settings?tab=cli)、[权限](https://antigravity.google/docs/permissions/)。
