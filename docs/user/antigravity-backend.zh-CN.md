@@ -1,0 +1,31 @@
+# Antigravity 一键生成后端（开发版）
+
+生成面板现在可以选择 **Antigravity CLI**，直接生成 Wiki 与关联知识卡片，不再必须复制提示、保存 JSON、手工导回。此入口调用官方 CLI，并非遥控 Antigravity VS Code 插件聊天。
+
+## 使用
+
+1. 在当前宿主安装、登录官方 `agy`。Linux 默认查找 `~/.local/bin/agy`；Windows 默认查找 `%LOCALAPPDATA%/agy/bin/agy.exe`。其他位置设置 `repoKnowledge.antigravityExecutable` 为绝对可执行文件路径，不使用 bat/cmd/PowerShell 包装脚本。
+2. `repoKnowledge.antigravityModel` 指定模型 slug，默认 `gemini-4-neon-low`。不改变 CLI 的持久模型设置，不自动切换模型或后端。
+3. 打开 Repo Knowledge 生成面板，后端选择 Antigravity，生成内容为 Wiki＋关联卡片。填写范围、语言和数量，预览并核对源码清单。后端或表单改变后须重新预览。
+4. 点击生成，并在原生确认框确认源码发送。候选自动保存后，可查看 Wiki 候选，再通过既有图形审阅和独立确认发布。打开面板、预览、切换后端不会调用模型。
+
+Remote SSH 的 CLI、登录、模型请求和存储均在 Linux 宿主。本插件不会复制 Windows 登录或建立转发桥。子进程沿用扩展宿主环境；若已有 VS Code `http.proxy`，仅把它传给本次子进程，不改持久代理设置。交互终端中的 proxy alias／shell 函数不会自动传给扩展宿主；不要把“终端可用”当成“宿主可用”。
+
+## 取消、限制和恢复
+
+- 面板／进度通知可取消，关闭面板、工作区或配置变化也会取消。取消终止本轮本地进程组／Windows 子进程树；不承诺撤销提供方已开始的计费。
+- CLI 模型时限 90 秒、进程上限 95 秒，整个准备／生成／保存链路最多约 100 秒；输出对象 64 KiB、进程输出／诊断总计 2 MiB。最多2个已观测 turn、40000个已观测 token；统计可能延迟，不是精确费用保证。
+- 只消费官方 `structured_output`；自由文本里的 JSON 不拆分、不修补。异常工具步骤、非 strict 回执、未知协议／版本、超限和无效输出均拒绝，不保存部分候选。
+- 使用会话级 strict／deny 权限；不继承执行 hooks／可执行插件组件，仅允许纯技能元数据。不会自动禁用或改写用户插件。
+- 已保存结果用“找回已保存 Wiki”恢复，不调用模型。没有成功保存候选时没有后台任务可续跑：排查错误后重新预览并明确生成，才会开始一次新尝试。没有自动重试、后端回退或自动发布。
+- 源码／正式快照变化、脏编辑器和过期证据继续受原有校验保护。
+
+当前精确版本表为 1.5.20／1.5.23／1.5.24，并要求运行时 strict 回执；Linux 1.5.24 已通过新后端真实生成。Windows 只有子进程／表单测试，尚未完成真实账户模型验收。CLI 自动更新到其他版本时会在模型请求前拒绝，需要先做协议兼容验证。
+
+## 与 Antigravity VS Code 插件的关系
+
+共享 MCP 配置仍见[接入指南](antigravity.zh-CN.md)。本次 CLI 真实生成不能代替官方 VS Code 聊天实际调用验收。已准备隔离 Linux CI 的官方 1.13.0 安装／激活共存检查，不会启动用户桌面的测试窗口；它不登录、不向模型发送提示，不能证明聊天消费了 MCP。
+
+要完成真实聊天验收，仍需在官方插件新对话观察一次实际工具调用。随包 README 未提供公开的外部聊天发送 API；不调用私有命令或读取私有聊天数据库来绕过它。该项保持未完成，避免把后台 CLI 或共存测试冒充官方聊天成功。
+
+官方接口：[headless](https://antigravity.google/docs/cli/headless/)、[CLI 设置](https://antigravity.google/docs/settings?tab=cli)、[权限](https://antigravity.google/docs/permissions/)。

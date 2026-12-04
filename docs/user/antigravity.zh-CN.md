@@ -1,5 +1,11 @@
 # Antigravity MCP 接入（开发版）
 
+最新开发增量：生成面板已接入自动 Antigravity CLI Wiki＋卡片后端，不再必须手动交接，见[使用与限制](antigravity-backend.zh-CN.md)。以下手工交接仍作为独立备用入口保留。CLI后端与官方VS Code聊天不同，后者实际MCP调用仍未验收。
+
+最新实测（2026-12-04）：29服务器官方 CLI 1.5.20 已完成后台实际读取→生成1篇2卡→候选校验→独立审阅发布自编库→新对话读回；见[实测与限制](../development/antigravity-acceptance.zh-CN.md)。VS Code 聊天与图形交接并未由该后台验收替代，Windows仍待验收。现有生成入口仍是手工交接，不会自动启动 agy。
+
+登录前预检历史（2026-12-04）：Windows/Linux 独立协议读取通过；当时服务器 `agy 1.5.20` 要求登录，项目配置未被列表命令发现。随后服务器真实 CLI 闭环已通过，结论以上方最新实测为准。可用官方 headless CLI 避免占用桌面，但不能从 VS Code 插件已安装推断 CLI 已登录或两者认证相同。
+
 已核对本机 Google 官方 VS Code 插件 `google.google-antigravity` 1.13.0 的随包 README，以及[官方 MCP 文档](https://antigravity.google/docs/mcp?tab=ide)。本接口使用标准 STDIO MCP，不访问私有会话接口，不读取登录凭据，不改变生成提供方。
 
 ## 接入
@@ -26,7 +32,7 @@ MCP 接入不等于调用 Antigravity 的模型生成 Wiki；生产生成仍走�
 
 ## 使用 Antigravity 生成 Wiki／卡片（交接模式）
 
-此模式使用 Antigravity VS Code 聊天中的当前模型，不通过私有扩展 API 自动发起对话。本机尚无官方 agy CLI；官方 headless CLI 可作为后续自动生成适配器，但目前没有完成其配置、执行工具禁用和取消预算验收：[官方文档](https://antigravity.google/docs/cli/headless/)。
+此模式使用 Antigravity VS Code 聊天中的当前模型，不通过私有扩展 API 自动发起对话。Windows 已准备项目隔离官方 CLI 1.5.23，尚待登录；Linux CLI 后台互通已实测。官方 headless CLI 可作为后续自动生成适配器，但尚未接入现有按钮，工具权限、硬预算／取消和版本兼容仍需产品实现：[官方文档](https://antigravity.google/docs/cli/headless/)。
 
 1. 在 Repo Knowledge 生成面板填写范围并预览，形成当前完整规划。
 2. 回主页点击“准备 Antigravity 生成任务”。确认列出的源码范围后，打开含源码、输出schema、packetRevision和限制的任务文档。最多2卡／3篇；只准备文档，尚未发送模型。
@@ -34,4 +40,6 @@ MCP 接入不等于调用 Antigravity 的模型生成 Wiki；生产生成仍走�
 4. 将返回的纯JSON保存到当前宿主的文件，回主页点击“导回 Antigravity 结果”。大小上限64KiB，必须匹配宿主捕获的原始packet；保存时重新验证源码／正式快照、证据路径／行、卡片ID与文章引用，拒绝捏造人工作者和过期基线。
 5. 成功后只保存现有格式的 Wiki＋卡片候选，继续既有图形审阅与独立确认发布。不会直接改正式知识。再次导入须重新准备任务；工作区／配置改变、窗口重载后原交接状态失效，须重新规划准备。
 
-该流程不要求手改知识库JSON，但需手动把任务发送给 Antigravity 并保存返回结果。它是显式交接，不是一键后台生成；外部聊天本身的权限、成本和是否遵循静态阅读要求不由本插件强制。尚未取得实际 Antigravity 模型返回的验收证据，不将核心候选校验测试冒充真实生成成功。现有四工具MCP读取与此生成交接可以分别使用。
+该流程不要求手改知识库JSON，但需手动把任务发送给 Antigravity 并保存返回结果。它是显式交接，不是一键后台生成；外部聊天本身的权限、成本和是否遵循静态阅读要求不由本插件强制。已取得 Linux CLI 实际模型返回及核心导回／发布／新对话读回证据，但该证据不替代本段图形交接流程的实际点击验收。现有四工具MCP读取与此生成交接可以分别使用。
+
+如果自行使用官方 CLI 的结构化输出，应保存 `result.structured_output` 对象作为导回的纯 JSON，勿直接拼接 stream-json 或自由文本 `response`。实测结构化模式会产生内部追加 turn，需按真实指标计算成本；不能把一次 CLI 启动等同于一次底层模型请求。

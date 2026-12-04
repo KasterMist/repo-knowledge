@@ -35,6 +35,8 @@ test('generation form rejects unbounded, traversal and unknown inputs before sca
     { include: 'x'.repeat(8193) },
     { extra: 'command' },
     { language: 'js' },
+    { backend: 'unknown' },
+    { backend: 'antigravity', output: 'cards' },
   ])
     assert.throws(() => parseGenerationForm({ ...form, ...changed }));
   for (const value of [
@@ -47,6 +49,48 @@ test('generation form rejects unbounded, traversal and unknown inputs before sca
     Object.assign(Object.create({ action: 'cancel' }), { x: 1 }),
   ])
     assert.equal(generationMessage(value), undefined);
+});
+
+test('backend changes invalidate a reviewed plan and selected backend reaches the operation', async () => {
+  let calls = 0;
+  const session = new GenerationSession(
+    {
+      preview: async () => ({
+        id: 'a'.repeat(36),
+        files: [{}],
+        summary: { limited: false },
+      }),
+      generate: async (interaction) => {
+        calls++;
+        assert.equal(interaction.backend, 'antigravity');
+        return { state: 'wiki-preview', published: false };
+      },
+      review: async () => {},
+    },
+    () => {},
+  );
+  await session.handle({
+    action: 'preview',
+    form: { ...form, output: 'wiki' },
+  });
+  await session.handle({
+    action: 'generate',
+    planId: session.state.plan.id,
+    form: { ...form, output: 'wiki', backend: 'antigravity' },
+  });
+  assert.equal(calls, 0);
+  assert.match(session.state.error, /PREVIEW_REQUIRED/u);
+  await session.handle({
+    action: 'preview',
+    form: { ...form, output: 'wiki', backend: 'antigravity' },
+  });
+  await session.handle({
+    action: 'generate',
+    planId: session.state.plan.id,
+    form: { ...form, output: 'wiki', backend: 'antigravity' },
+  });
+  assert.equal(calls, 1);
+  session.dispose();
 });
 
 test('session scans actual Unicode fixture, rejects edits/limited plans and preserves durable result', async () => {

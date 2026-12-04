@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "scope": "Linux server, new product core Antigravity adapter, self-authored two-file fixture",
+  "cliVersion": "1.5.24",
+  "model": "gemini-4-neon-low",
+  "result": {
+    "candidateId": "56c34825-b963-46cd-b879-e490dec319ef",
+    "articles": 1,
+    "pages": 2,
+    "state": "wiki-preview",
+    "published": false,
+    "elapsedMs": 40750,
+    "observedTokens": 15367,
+    "backend": "antigravity",
+    "cliInvocations": 1,
+    "observedTurns": 1
+  },
+  "canonicalUnchanged": true,
+  "recoveredWithoutModel": true,
+  "inputTransport": "one official stream-json user event via stdin",
+  "runtimeStrictReceipt": true,
+  "modelToolSteps": 0,
+  "previousAttempts": [
+    "Pure skill bundle incorrectly rejected before model start; fixed with official plugin component inventory and regression coverage",
+    "First streaming invocation failed; original error category was not captured, cause not asserted",
+    "CLI automatically updated to 1.5.24; version guard refused before model start; added compatibility only after metadata and zero-prompt strict handshake"
+  ],
+  "limitations": [
+    "This is core adapter verification, not a native source-confirmation click acceptance",
+    "Windows real model authentication remains unverified",
+    "Official Antigravity VS Code chat consumption remains unverified",
+    "Provider internal retries and exact billing are not independently audited"
+  ]
+}

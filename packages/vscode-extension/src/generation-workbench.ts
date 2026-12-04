@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
-import { mkdir, mkdtemp, rmdir } from 'node:fs/promises';
+import { mkdir, mkdtemp, rmdir, stat } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { join, relative, isAbsolute } from 'node:path';
 import {
   GenerationJobs,
@@ -532,17 +533,59 @@ export class GenerationWorkbench implements vscode.Disposable {
     };
     try {
       guard();
+      const antigravity = interaction.backend === 'antigravity';
+      const backendLabel = antigravity
+        ? 'Antigravity CLI（90秒模型时限、95秒进程超时；结构化模式可能内部追加turn；观测用量上限40000 tokens，不是精确费用上限）'
+        : 'Codex（总时限60秒）';
       const choice = await vscode.window.showWarningMessage(
-        `将以下已保存源码发送给本宿主配置的模型/提供方：\n${plan.files.map((file) => file.path).join('\n')}\n生成 ${plan.options.language} Wiki：最多 3 篇概述/架构/模块文章及 ${interaction.maxPages} 张关联卡片；一次模型任务、总时限 60 秒、输出 64 KiB，用量并非精确费用上限。仅保存独立候选，未迁移、未发布，不能单独发布关联卡片。不运行源码；失败不自动重试。是否开始？`,
+        `将以下已保存源码发送给本宿主配置的 ${backendLabel} 模型/提供方：\n${plan.files.map((file) => file.path).join('\n')}\n生成 ${plan.options.language} Wiki：最多 3 篇概述/架构/模块文章及 ${interaction.maxPages} 张关联卡片；一次CLI任务、输出64 KiB。仅保存独立候选，未迁移、未发布，不能单独发布关联卡片。不运行源码；失败不自动重试、不自动切换后端。是否开始？`,
         { modal: true },
         '生成 Wiki 候选 / Generate Wiki',
       );
       if (choice !== '生成 Wiki 候选 / Generate Wiki')
         return { cancelled: true };
       guard();
-      const executable = await this.backend.executable(
-        target.configuration.get<string>('codexExecutable', ''),
+      const executable = antigravity
+        ? {
+            command:
+              target.configuration.get<string>('antigravityExecutable', '') ||
+              (process.platform === 'win32'
+                ? join(
+                    process.env.LOCALAPPDATA ??
+                      join(homedir(), 'AppData', 'Local'),
+                    'agy',
+                    'bin',
+                    'agy.exe',
+                  )
+                : join(homedir(), '.local', 'bin', 'agy')),
+          }
+        : await this.backend.executable(
+            target.configuration.get<string>('codexExecutable', ''),
+          );
+      if (
+        antigravity &&
+        (!isAbsolute(executable.command) ||
+          !(await stat(executable.command)).isFile())
+      )
+        throw new Error(
+          '请设置当前宿主的 repoKnowledge.antigravityExecutable 为官方 agy 可执行文件绝对路径。',
+        );
+      const model = target.configuration.get<string>(
+        'antigravityModel',
+        'gemini-4-neon-low',
       );
+      const env = { ...process.env };
+      const proxy = vscode.workspace
+        .getConfiguration('http', vscode.Uri.file(target.root))
+        .get<string>('proxy', '');
+      if (antigravity && proxy) {
+        if (!['http:', 'https:'].includes(new URL(proxy).protocol))
+          throw new Error('Unsupported HTTP proxy protocol.');
+        env.HTTPS_PROXY = proxy;
+        env.HTTP_PROXY = proxy;
+        env.https_proxy = proxy;
+        env.http_proxy = proxy;
+      }
       guard();
       const storage = await resolveStoragePath(this.storage.fsPath);
       if (contains(target.root, storage) || contains(target.store, storage))
@@ -577,6 +620,7 @@ export class GenerationWorkbench implements vscode.Disposable {
                   interaction.signal,
                 ]),
                 assertReady: guard,
+                ...(antigravity ? { antigravity: { model, env } } : {}),
               });
             } finally {
               listener.dispose();

@@ -151,6 +151,7 @@ async function runMultiRoot(extension) {
       maxKiB: '128',
       maxPages: '2',
       output: 'wiki',
+      backend: 'codex',
     },
   });
   assert.equal(panel.session.state.phase, 'previewed');
@@ -212,6 +213,26 @@ exports.run = async function run() {
   assert.ok(extension, 'Packaged extension must be discoverable');
   await extension.activate();
   assert.equal(extension.isActive, true);
+  let antigravityCoexistence;
+  if (process.env.REPO_KNOWLEDGE_ANTIGRAVITY_COMPAT === '1') {
+    const companion = vscode.extensions.getExtension(
+      'google.google-antigravity',
+    );
+    assert.ok(
+      companion,
+      'Official Antigravity must be installed in the isolated host',
+    );
+    assert.equal(companion.packageJSON.version, '1.13.0');
+    await companion.activate();
+    assert.equal(companion.isActive, true);
+    antigravityCoexistence = {
+      version: companion.packageJSON.version,
+      extensionKind: companion.extensionKind,
+      isActive: companion.isActive,
+      testSubmittedModelPrompts: 0,
+      officialChatVerified: false,
+    };
+  }
   if (process.env.REPO_KNOWLEDGE_MULTI_ROOT === '1')
     return runMultiRoot(extension);
   const commands = await vscode.commands.getCommands(true);
@@ -824,6 +845,7 @@ exports.run = async function run() {
     maxKiB: '128',
     maxPages: '2',
     output: 'cards',
+    backend: 'codex',
   };
   await generationPanel.session.handle({ action: 'preview', form });
   assert.equal(generationPanel.session.state.phase, 'previewed');
@@ -1188,6 +1210,7 @@ exports.run = async function run() {
         vscodeVersion: vscode.version,
         platform: process.platform,
         extensionVersion: extension.packageJSON.version,
+        antigravityCoexistence,
         remoteName: vscode.env.remoteName || null,
         protocolConnected: diagnostics.protocolConnected,
         workspaceUriScheme: vscode.workspace.workspaceFolders[0].uri.scheme,

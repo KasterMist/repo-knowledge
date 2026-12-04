@@ -15,6 +15,7 @@ export interface GenerationForm {
   maxKiB: string;
   maxPages: string;
   output: string;
+  backend: string;
 }
 export const generationDefaults: GenerationForm = {
   include: defaultScanOptions.include.join(','),
@@ -24,6 +25,7 @@ export const generationDefaults: GenerationForm = {
   maxKiB: '128',
   maxPages: '2',
   output: 'cards',
+  backend: 'codex',
 };
 function exact(
   value: unknown,
@@ -52,7 +54,8 @@ export function parseGenerationForm(value: unknown) {
     !/^\d{1,3}$/u.test(form.maxFiles) ||
     !/^\d{1,4}$/u.test(form.maxKiB) ||
     !['2', '4', '8'].includes(form.maxPages) ||
-    !['cards', 'wiki'].includes(form.output)
+    !['cards', 'wiki'].includes(form.output) ||
+    !['codex', 'antigravity'].includes(form.backend)
   )
     throw new Error(
       'INVALID_FORM: 文件数 1–200；大小 1–2048 KiB；卡片数 2/4/8。',
@@ -62,6 +65,8 @@ export function parseGenerationForm(value: unknown) {
       .split(',')
       .map((part) => part.trim())
       .filter(Boolean);
+  if (form.backend === 'antigravity' && form.output !== 'wiki')
+    throw new Error('Antigravity 当前生成 Wiki＋关联卡片，请选择 Wiki。');
   const options = scanOptionsSchema.parse({
     ...defaultScanOptions,
     include: split(form.include),
@@ -74,6 +79,7 @@ export function parseGenerationForm(value: unknown) {
     options,
     maxPages: Number(form.maxPages),
     output: form.output as 'cards' | 'wiki',
+    backend: form.backend as 'codex' | 'antigravity',
   };
 }
 type Message =
@@ -120,6 +126,7 @@ export interface GenerationInteraction {
   maxPages?: number;
   expectedPlanId?: string;
   output?: 'cards' | 'wiki';
+  backend?: 'codex' | 'antigravity';
   phase?(phase: string): void;
 }
 interface Operations {
@@ -220,6 +227,7 @@ export class GenerationSession {
             expectedPlanId: reviewed.plan.id,
             maxPages: parsed.maxPages,
             output: parsed.output,
+            backend: parsed.backend,
             phase,
           },
           false,

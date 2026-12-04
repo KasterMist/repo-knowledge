@@ -231,6 +231,18 @@
           "scope": "resource",
           "description": "Absolute directory containing knowledge.json. Empty uses per-repository extension storage outside the target repository."
         },
+        "repoKnowledge.antigravityExecutable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute host-side official agy executable. Empty uses ~/.local/bin/agy on Linux or LocalAppData/agy/bin/agy.exe on Windows. Requires CLI sign-in; no credentials are copied."
+        },
+        "repoKnowledge.antigravityModel": {
+          "type": "string",
+          "default": "gemini-4-neon-low",
+          "scope": "machine",
+          "description": "Explicit Antigravity model slug for Wiki and associated-card generation. No automatic model/provider fallback."
+        },
         "repoKnowledge.codexExecutable": {
           "type": "string",
           "default": "",

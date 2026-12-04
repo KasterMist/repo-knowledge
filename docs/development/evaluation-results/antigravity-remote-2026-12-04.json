@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "scope": "Linux server: official Antigravity CLI + Repo Knowledge core, self-authored Cache fixture",
+  "versions": {
+    "antigravityCli": "1.5.20",
+    "installedVscodeExtension": "1.13.0",
+    "mcpNode": "22.22.1"
+  },
+  "notVerified": [
+    "Windows Antigravity",
+    "Antigravity VS Code graphical chat",
+    "plugin graphical handoff import/publish",
+    "automatic one-click Antigravity adapter",
+    "large repository quality"
+  ],
+  "network": {
+    "backgroundDirect": "8-second timeout",
+    "existingInteractiveProxy": "metadata and actual turns succeeded",
+    "persistentSettingsChanged": false
+  },
+  "phases": [
+    {
+      "phase": "read",
+      "model": "gemini-4-neon-low",
+      "elapsedMs": 29235,
+      "cliInvocations": 1,
+      "observedTurns": 1,
+      "usage": {
+        "input_tokens": 13720,
+        "output_tokens": 850,
+        "thinking_tokens": 313,
+        "cache_read_tokens": 8474,
+        "total_tokens": 14570
+      },
+      "conversationHash": "0c2c88aca34eeba00d44dda5e66e4acc0c419b4a09ae35239cf55b06c977ddb0",
+      "sourceAndSnapshotUnchanged": true,
+      "toolCalls": [
+        {
+          "name": "mcp_repo_knowledge_get_knowledge_status",
+          "arguments": {},
+          "result": {
+            "schemaVersion": 1,
+            "repository": {
+              "id": "self-authored-demo",
+              "sourceRevision": "demo-v1"
+            },
+            "snapshotRevision": "2079e0d56b253b5e9e199592411f464df8094deb2d70998b068bd64bd88301e9",
+            "cards": [
+              {
+                "id": "cache-storage",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "cache-miss",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "read-fallback",
+                "revision": 1,
+                "stale": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "mcp_repo_knowledge_search_knowledge",
+          "arguments": {
+            "query": "读取"
+          },
+          "result": {
+            "snapshotRevision": "2079e0d56b253b5e9e199592411f464df8094deb2d70998b068bd64bd88301e9",
+            "results": [
+              {
+                "id": "read-fallback",
+                "title": "读取函数的缺省返回值",
+                "revision": 1,
+                "kind": "fact",
+                "score": 104
+              },
+              {
+                "id": "cache-storage",
+                "title": "Cache 使用内存 Map 存储",
+                "revision": 1,
+                "kind": "fact",
+                "score": 53
+              }
+            ],
+            "freshness": "Call read_knowledge to verify source evidence"
+          }
+        },
+        {
+          "name": "mcp_repo_knowledge_read_knowledge",
+          "arguments": {
+            "id": "read-fallback"
+          },
+          "result": {
+            "card": {
+              "id": "read-fallback",
+              "revision": 1,
+              "title": "读取函数的缺省返回值",
+              "kind": "fact",
+              "body": "读取使用 ?? 操作符，仅在 nullish 未命中时返回“未找到”，保留空字符串。",
+              "tags": ["读取", "fallback", "空字符串"],
+              "scope": ["src/读取.ts"],
+              "evidence": [
+                {
+                  "path": "src/读取.ts",
+                  "startLine": 1,
+                  "endLine": 6,
+                  "sha256": "6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5"
+                }
+              ]
+            },
+            "repository": {
+              "id": "self-authored-demo",
+              "sourceRevision": "demo-v1"
+            },
+            "snapshotRevision": "2079e0d56b253b5e9e199592411f464df8094deb2d70998b068bd64bd88301e9",
+            "stale": false,
+            "evidence": [
+              {
+                "path": "src/读取.ts",
+                "startLine": 1,
+                "endLine": 6,
+                "sha256": "6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5",
+                "status": "current",
+                "excerpt": "import { Cache } from './cache.js';\n\n// A cache miss is represented by undefined, not an empty string.\nexport function 读取(cache: Cache, key: string): string {\n  return cache.get(key) ?? '未找到';\n}",
+                "truncated": false
+              }
+            ]
+          }
+        }
+      ],
+      "response": "根据 `repo_knowledge` MCP 返回的卡片与源码证据，说明如下：\n\n### 空字符串与未命中的差别\n在 `src/读取.ts`（第 1–6 行）中，`读取` 函数的实现为：\n\n```ts\n// A cache miss is represented by undefined, not an empty string.\nexport function 读取(cache: Cache, key: string): string {\n  return cache.get(key) ?? '未找到';\n}\n```\n\n- **未命中（cache miss）**：`cache.get(key)` 返回 `undefined`（nullish 值），经由空值合并运算符 `??` 处理后，回退返回缺省值 `'未找到'`。\n- **空字符串（`\"\"`）**：空字符串属于已命中的有效值，不是 `null` 或 `undefined`，因此不会触发 `??` 的回退逻辑，`读取` 函数会**保留并直接返回空字符串**，而不会返回 `'未找到'`。\n\n### 元数据与证据状态\n- **仓库 ID**：`self-authored-demo`（`sourceRevision`: `demo-v1`）\n- **快照（snapshotRevision）**：`2079e0d56b253b5e9e199592411f464df8094deb2d70998b068bd64bd88301e9`\n- **卡片修订**：`read-fallback` 修订 `1`（`stale: false`）\n- **证据状态**：`src/读取.ts`（第 1–6 行，`sha256: 6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5`）状态为 `current`（未过期、未截断）\n"
+    },
+    {
+      "phase": "generate",
+      "model": "gemini-4-neon-low",
+      "elapsedMs": 56499,
+      "cliInvocations": 1,
+      "observedTurns": 2,
+      "usage": {
+        "input_tokens": 15951,
+        "output_tokens": 2434,
+        "thinking_tokens": 1227,
+        "cache_read_tokens": 10709,
+        "total_tokens": 18385
+      },
+      "conversationHash": "b26346ed0e6e1ccc483196a4cf94eeca1d7c4909aff41b6a08b333615feae50c",
+      "sourceAndSnapshotUnchanged": true,
+      "toolCalls": []
+    },
+    {
+      "phase": "published-read",
+      "model": "gemini-4-neon-low",
+      "elapsedMs": 49014,
+      "cliInvocations": 1,
+      "observedTurns": 1,
+      "usage": {
+        "input_tokens": 12722,
+        "output_tokens": 1088,
+        "thinking_tokens": 299,
+        "cache_read_tokens": 9614,
+        "total_tokens": 13810
+      },
+      "conversationHash": "414a22c6a403adfc9718e049d3739c1a092db09b6860ac1332c81f2bad4ea3b2",
+      "sourceAndSnapshotUnchanged": true,
+      "toolCalls": [
+        {
+          "name": "mcp_repo_knowledge_get_knowledge_status",
+          "arguments": {},
+          "result": {
+            "schemaVersion": 2,
+            "repository": {
+              "id": "self-authored-demo",
+              "sourceRevision": "demo-v1"
+            },
+            "snapshotRevision": "07c053c309616b3701d5cf792c3a3bf3180c7b057ea9235cca96b005624ecc4f",
+            "cards": [
+              {
+                "id": "cache-storage",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "cache-miss",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "read-fallback",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "cache-map-api",
+                "revision": 1,
+                "stale": false
+              },
+              {
+                "id": "read-default-fallback",
+                "revision": 1,
+                "stale": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "mcp_repo_knowledge_search_knowledge",
+          "arguments": {
+            "query": "回退"
+          },
+          "result": {
+            "snapshotRevision": "07c053c309616b3701d5cf792c3a3bf3180c7b057ea9235cca96b005624ecc4f",
+            "results": [
+              {
+                "id": "read-default-fallback",
+                "title": "读取函数的未命中默认回退行为",
+                "revision": 1,
+                "kind": "fact",
+                "score": 87
+              }
+            ],
+            "freshness": "Call read_knowledge to verify source evidence"
+          }
+        },
+        {
+          "name": "mcp_repo_knowledge_read_knowledge",
+          "arguments": {
+            "id": "read-default-fallback"
+          },
+          "result": {
+            "card": {
+              "id": "read-default-fallback",
+              "revision": 1,
+              "title": "读取函数的未命中默认回退行为",
+              "kind": "fact",
+              "body": "事实：导出函数 `读取(cache: Cache, key: string): string` 从 `./cache.js` 导入 `Cache` 类，调用 `cache.get(key)` 获取值，并使用空值合并运算符 `??` 在结果为 `undefined`（或 `null`）时返回默认字符串 `'未找到'`。源码注释注明缓存未命中以 `undefined` 表示，而非空字符串。",
+              "tags": ["read", "fallback", "cache-miss"],
+              "scope": ["src/读取.ts"],
+              "evidence": [
+                {
+                  "path": "src/读取.ts",
+                  "startLine": 1,
+                  "endLine": 6,
+                  "sha256": "6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5"
+                }
+              ]
+            },
+            "repository": {
+              "id": "self-authored-demo",
+              "sourceRevision": "demo-v1"
+            },
+            "snapshotRevision": "07c053c309616b3701d5cf792c3a3bf3180c7b057ea9235cca96b005624ecc4f",
+            "stale": false,
+            "evidence": [
+              {
+                "path": "src/读取.ts",
+                "startLine": 1,
+                "endLine": 6,
+                "sha256": "6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5",
+                "status": "current",
+                "excerpt": "import { Cache } from './cache.js';\n\n// A cache miss is represented by undefined, not an empty string.\nexport function 读取(cache: Cache, key: string): string {\n  return cache.get(key) ?? '未找到';\n}",
+                "truncated": false
+              }
+            ]
+          }
+        }
+      ],
+      "response": "已仅调用 `repo_knowledge` 的 `get_knowledge_status`、`search_knowledge(query=\"回退\")` 和 `read_knowledge(id=\"read-default-fallback\")`，核对结果如下：\n\n### 1. 当前知识库状态与快照\n- **卡片总数**：`5` 张（`cache-storage`、`cache-miss`、`read-fallback`、`cache-map-api`、`read-default-fallback`，均为 `revision: 1`、`stale: false`）\n- **仓库信息**：`id: self-authored-demo`，`sourceRevision: demo-v1`\n- **当前快照（`snapshotRevision`）**：`07c053c309616b3701d5cf792c3a3bf3180c7b057ea9235cca96b005624ecc4f`\n\n### 2. 检索结果（`query=\"回退\"`）\n- 命中 1 张卡片：`read-default-fallback`（标题：`读取函数的未命中默认回退行为`，`revision: 1`，`kind: fact`，`score: 87`）。\n\n### 3. `read-default-fallback` 卡片核对\n- **修订号**：`1`（`stale: false`）\n- **标题**：`读取函数的未命中默认回退行为`\n- **正文**：\n  > 事实：导出函数 `读取(cache: Cache, key: string): string` 从 `./cache.js` 导入 `Cache` 类，调用 `cache.get(key)` 获取值，并使用空值合并运算符 `??` 在结果为 `undefined`（或 `null`）时返回默认字符串 `'未找到'`。源码注释注明缓存未命中以 `undefined` 表示，而非空字符串。\n- **源码证据**：\n  - 路径：`src/读取.ts`（第 1–6 行）\n  - 校验与状态：`sha256: 6cfa348db87e8bc4ef3a2905a1c7435681b85c957879f38439f6860bcbe7ead5`，`status: \"current\"`，`truncated: false`\n  - 摘录内容：\n    ```ts\n    import { Cache } from './cache.js';\n\n    // A cache miss is represented by undefined, not an empty string.\n    export function 读取(cache: Cache, key: string): string {\n      return cache.get(key) ?? '未找到';\n    }\n    ```\n\n### 4. 空字符串是否保留\n- **保留**。源码使用空值合并运算符 `??`（仅在左侧为 `undefined` 或 `null` 时回退到 `'未找到'`），且注释明确说明缓存未命中由 `undefined` 表示而非空字符串；因此当 `cache.get(key)` 返回空字符串 `\"\"` 时，不会触发默认回退，会直接保留并返回 `\"\"`。\n"
+    }
+  ],
+  "generation": {
+    "outputSource": "result.structured_output",
+    "output": {
+      "articles": [
+        {
+          "id": "cache-read-overview",
+          "kind": "overview",
+          "order": 0,
+          "parentId": null,
+          "sections": [
+            {
+              "blocks": [
+                {
+                  "cardId": "cache-map-api",
+                  "id": "block-cache-map-api",
+                  "type": "card"
+                },
+                {
+                  "cardId": "read-default-fallback",
+                  "id": "block-read-default-fallback",
+                  "type": "card"
+                },
+                {
+                  "body": "推测：结合 `Cache.get` 返回 `string | undefined` 以及 `读取` 函数使用 `??` 运算符的实现方式，若通过 `put` 写入空字符串 `''`，`读取` 函数会将其视为已命中的有效值并返回 `''`，而不会触发 `'未找到'` 回退。",
+                  "cardIds": ["cache-map-api", "read-default-fallback"],
+                  "id": "block-empty-string-inference",
+                  "type": "inference"
+                }
+              ],
+              "id": "core-implementation",
+              "title": "核心实现与未命中语义"
+            }
+          ],
+          "title": "缓存存取与读取模块概览"
+        }
+      ],
+      "packetRevision": "05c92b8632184032f7720b6f1734bdebbebf34fc80a6c541c5c47bc535427413",
+      "pages": [
+        {
+          "body": "事实：`Cache` 类内部使用私有只读字段 `entries`（类型为 `Map<string, string>`）保存键值数据。该类对外提供两个方法：`get(key: string): string | undefined` 直接返回 `entries.get(key)` 的结果；`put(key: string, value: string): void` 调用 `entries.set(key, value)` 写入或更新键值。",
+          "evidence": [
+            {
+              "endLine": 10,
+              "path": "src/cache.ts",
+              "startLine": 2
+            }
+          ],
+          "id": "cache-map-api",
+          "kind": "fact",
+          "scope": ["src/cache.ts"],
+          "tags": ["cache", "map", "storage"],
+          "title": "Cache 类的键值存储与存取接口"
+        },
+        {
+          "body": "事实：导出函数 `读取(cache: Cache, key: string): string` 从 `./cache.js` 导入 `Cache` 类，调用 `cache.get(key)` 获取值，并使用空值合并运算符 `??` 在结果为 `undefined`（或 `null`）时返回默认字符串 `'未找到'`。源码注释注明缓存未命中以 `undefined` 表示，而非空字符串。",
+          "evidence": [
+            {
+              "endLine": 6,
+              "path": "src/读取.ts",
+              "startLine": 1
+            }
+          ],
+          "id": "read-default-fallback",
+          "kind": "fact",
+          "scope": ["src/读取.ts"],
+          "tags": ["read", "fallback", "cache-miss"],
+          "title": "读取函数的未命中默认回退行为"
+        }
+      ]
+    },
+    "freeTextResponse": "Two concatenated JSON responses; not parsed or repaired",
+    "cliInternalTurns": 2
+  },
+  "import": {
+    "candidateId": "17b85ea2-e54c-443e-bbc7-c4cc5ce1c88b",
+    "articles": 1,
+    "pages": 2,
+    "state": "wiki-preview",
+    "published": false,
+    "recovered": false,
+    "canonicalUnchanged": true
+  },
+  "publication": {
+    "transactionId": "6f146775-11d4-4cb3-b6c4-1b207dbe3d35",
+    "snapshotRevision": "07c053c309616b3701d5cf792c3a3bf3180c7b057ea9235cca96b005624ecc4f",
+    "revision": 1,
+    "originalCardsUnchanged": true,
+    "cardCount": 5,
+    "articleCount": 1,
+    "sourceFreshness": "current",
+    "articleBindings": "matches",
+    "humanNotesAuthorship": "model/inference"
+  },
+  "modelAccounting": {
+    "cliInvocations": 3,
+    "observedTurns": 4,
+    "clientRetries": 0,
+    "providerInternalRequests": "not independently audited"
+  },
+  "executionEvidence": "Observed trace contains only the six intended read-only MCP calls; generation contains no tool steps. Source hashes unchanged. This is not OS-level execution auditing."
+}

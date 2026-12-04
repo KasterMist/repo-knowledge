@@ -5,7 +5,7 @@ import { generationDefaults } from './generation-session.js';
 export const generationClient = `
 const api = acquireVsCodeApi();
 const form = document.getElementById('generation-form');
-const fields = ['include', 'exclude', 'language', 'maxFiles', 'maxKiB', 'maxPages', 'output'];
+const fields = ['include', 'exclude', 'language', 'maxFiles', 'maxKiB', 'maxPages', 'output', 'backend'];
 const read = () => Object.fromEntries(fields.map(name => [name, document.getElementById(name).value]));
 let plan;
 function invalidate() {
@@ -16,6 +16,9 @@ function invalidate() {
   api.postMessage({ action: 'invalidate' });
 }
 form.addEventListener('input', invalidate);
+document.getElementById('backend').addEventListener('change', () => {
+  if (document.getElementById('backend').value === 'antigravity') document.getElementById('output').value = 'wiki';
+});
 form.addEventListener('change', invalidate);
 form.addEventListener('submit', event => { event.preventDefault(); api.postMessage({ action: 'preview', form: read() }); });
 document.getElementById('generate').addEventListener('click', () => {
@@ -81,9 +84,10 @@ button:hover { background:var(--vscode-button-hoverBackground); } button:disable
 @media (max-width:600px) { form { grid-template-columns:1fr; } }
 </style></head><body><h1>生成知识候选 / Generate knowledge</h1>
 <p class="path">${escapeHtml(repository)}</p><p class="muted">${escapeHtml(host)}</p>
-<p>填写范围，预览并检查源码清单，再确认发送给当前模型。可选择 Agent 卡片，或 Wiki 文章与关联卡片。Wiki 只保存独立候选预览，尚不能发布；不会迁移正式知识格式。</p>
+<p>选择后端、填写范围并预览源码清单，再单独确认发送给模型。Antigravity CLI 当前生成 Wiki 与关联卡片。结果只保存候选；请另行图形审阅并确认发布，不会自动迁移或发布。</p>
 <form id="generation-form">
-<label for="output">生成内容</label><select id="output"><option value="cards">Agent 卡片候选</option><option value="wiki">Wiki 文章＋关联卡片（预览）</option></select>
+<label for="backend">生成后端</label><select id="backend"><option value="codex">Codex</option><option value="antigravity">Antigravity CLI（Wiki＋卡片）</option></select>
+<label for="output">生成内容</label><select id="output"><option value="cards">Agent 卡片候选</option><option value="wiki">Wiki 文章＋关联卡片候选</option></select>
 ${input('include', '包含范围 / Include', 'required maxlength="8192"')}
 ${input('exclude', '排除范围 / Exclude', 'maxlength="8192"')}
 <label for="language">语言 / Language</label><select id="language"><option value="zh-CN">简体中文</option><option value="en">English</option></select>
