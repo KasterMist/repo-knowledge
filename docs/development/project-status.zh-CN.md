@@ -1,5 +1,9 @@
 # Repo Knowledge：任务、进度与续接入口
 
+2026-12-04 本轮验收：完整检查170单测／7集成及实际VSIX通过。29服务器独立自编v2库的打包六工具SDK检查通过；官方Antigravity CLI 1.5.24／gemini-4-neon-low 一次实际调用status、search_wiki（设计说明）、read_wiki_article（cache-module），34,771ms，正确返回human/rationale、r1、current、needsReview=false，并区分人工记录与历史证明；源码与正式快照未变。见[脱敏轨迹](evaluation-results/wiki-mcp-2026-12-04.json)。原任务1在[PR #83](https://github.com/KasterMist/repo-knowledge/pull/83)五项CI通过并合并，含官方1.13.0隔离激活共存；其官方聊天验收仍未通过。本轮不操作桌面、不发行；精确head CI与合并由新PR记录。
+
+后续任务推进：新增 search_wiki／read_wiki_article，Agent可检索正式文章、读取完整章节和人工／模型说明，保留来源标签、规范事实绑定及实时证据状态；v1拒绝新文章工具而不迁移，旧4工具兼容，总计6工具。检索仅对正式快照，失配引用不替换新卡正文，快照竞态／过大响应拒绝。自编边界测试已通过；完整检查、打包协议、真实Agent及精确head CI由本轮证据／PR记录。Antigravity官方聊天仍缺实际界面会话，不因本次后台工作而标记通过；继续不操作用户桌面、不发行。见[Wiki MCP指南](../user/wiki-mcp.zh-CN.md)。
+
 2026-12-04 新任务1/2：新增生成表单后端选择及官方 Antigravity CLI 自动 Wiki＋卡片适配器，保留默认 Codex、预览失效、原生源码确认、取消／超时／观测用量限制、原packet候选校验和无模型找回。支持精确版本1.5.20/1.5.23/1.5.24并检查实际strict回执；全局hooks／可执行插件组件拒绝，纯技能元数据允许。新后端在服务器CLI自动更新至1.5.24后实际生成1篇2卡（40,750ms、15,367 observed tokens、1 observed turn），正式知识不变，可无模型找回。完整检查／精确head CI见本轮PR，不以该记录替代最终CI。任务2增加官方VS Code插件1.13.0在隔离Linux CI中的安装／激活共存检查；真实官方聊天MCP消费和原生确认点击仍未验证，未用CLI冒充。没有Computer Use、用户桌面窗口或发行。详见[指南](../user/antigravity-backend.zh-CN.md)和[新后端实测](evaluation-results/antigravity-adapter-2026-12-04.json)。
 
 2026-12-04 后续：维护者完成29服务器CLI登录后，Linux `agy 1.5.20 / gemini-4-neon-low` 后台真实闭环通过：实际MCP读取→生成1篇2卡→原packet校验导回→独立审阅→自编库确认发布→新对话实际读回新卡。原3卡不变、源码未执行、生成／读取期间源文件和正式快照均不变。3次CLI任务、实际4 observed turns（结构化生成内部2 turns），零客户端重试；不声明硬性单次底层模型请求预算已验证。网络问题定位为后台缺少已有交互代理环境，沿用该环境后成功，不改持久设置。CLI列表未列项目配置，但实际会话已成功调用，不再将其当成失败证据。Windows、VS Code聊天／图形交接及自动生成适配器仍未验收／实现；无发行。见[完整证据](antigravity-acceptance.zh-CN.md)。下方登录前预检属于历史。

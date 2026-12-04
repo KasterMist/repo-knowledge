@@ -13,7 +13,7 @@ import { createServer } from '../../packages/mcp-server/dist/index.js';
 import { fixture, root } from '../helpers.mjs';
 
 test(
-  'explicit v2 MCP factory supports four tools and article-preserving card publication; shipped CLI accepts reviewed v2',
+  'v2 MCP supports six tools, full published articles and article-preserving publication; shipped CLI accepts reviewed v2',
   { timeout: 20000 },
   async () => {
     const f = await fixture();
@@ -41,7 +41,7 @@ test(
         InMemoryTransport.createLinkedPair();
       await server.connect(serverTransport);
       await client.connect(clientTransport);
-      assert.equal((await client.listTools()).tools.length, 4);
+      assert.equal((await client.listTools()).tools.length, 6);
       const call = async (name, args = {}) => {
         const result = await client.callTool({ name, arguments: args });
         assert.notEqual(result.isError, true);
@@ -53,6 +53,18 @@ test(
       );
       const read = await call('read_knowledge', { id: 'read-fallback' });
       assert.equal(read.stale, false);
+      const found = await call('search_wiki', { query: '设计说明' });
+      assert.equal(found.results[0].id, 'cache-module');
+      assert.match(found.freshness, /unchecked/u);
+      const article = await call('read_wiki_article', { id: 'cache-module' });
+      assert.equal(article.preview, false);
+      assert.equal(article.sourceFreshness, 'current');
+      const note = article.sections
+        .flatMap((s) => s.blocks)
+        .find((b) => b.kind === 'rationale');
+      assert.equal(note.author, 'human');
+      assert.match(note.body, /自编演示作者/u);
+      assert.deepEqual(await readFile(path), before);
       const input = {
         id: read.card.id,
         baseRevision: read.card.revision,
@@ -106,6 +118,12 @@ test(
         });
         assert.notEqual(status.isError, true);
         assert.equal(JSON.parse(status.content[0].text).schemaVersion, 2);
+        const full = await cli.callTool({
+          name: 'read_wiki_article',
+          arguments: { id: 'overview' },
+        });
+        assert.notEqual(full.isError, true);
+        assert.equal(JSON.parse(full.content[0].text).preview, false);
       } finally {
         await cli.close();
       }

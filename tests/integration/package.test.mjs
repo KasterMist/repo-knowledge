@@ -99,7 +99,7 @@ test(
       try {
         await client.connect(transport);
         assert.equal(client.getServerVersion().version, product.version);
-        assert.equal((await client.listTools()).tools.length, 4);
+        assert.equal((await client.listTools()).tools.length, 6);
         const result = await client.callTool({
           name: 'get_knowledge_status',
           arguments: {},

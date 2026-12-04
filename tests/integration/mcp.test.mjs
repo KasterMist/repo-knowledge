@@ -127,7 +127,7 @@ test(
 );
 
 test(
-  'bundled STDIO service: handshake, four tools, proposals and fresh-session reuse without workspace dependencies',
+  'bundled STDIO service: six tools, legacy card compatibility and fresh-session reuse without workspace dependencies',
   { timeout: 30000 },
   async () => {
     const f = await fixture();
@@ -153,8 +153,19 @@ test(
             'get_knowledge_status',
             'propose_knowledge_update',
             'read_knowledge',
+            'read_wiki_article',
             'search_knowledge',
+            'search_wiki',
           ]);
+          const wiki = await client.callTool({
+            name: 'search_wiki',
+            arguments: { query: '读取' },
+          });
+          assert.equal(wiki.isError, true);
+          assert.equal(
+            JSON.parse(wiki.content[0].text).code,
+            'WIKI_MIGRATION_REQUIRED',
+          );
           const call = async (name, args = {}) => {
             const result = await client.callTool({ name, arguments: args });
             assert.ok(Array.isArray(result.content));

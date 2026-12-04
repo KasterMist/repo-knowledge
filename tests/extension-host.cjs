@@ -302,7 +302,7 @@ exports.run = async function run() {
     'repoKnowledge.diagnostics',
   );
   assert.equal(diagnostics?.protocolConnected, true);
-  assert.equal(diagnostics.tools.length, 4);
+  assert.equal(diagnostics.tools.length, 6);
   const home = await vscode.commands.executeCommand('repoKnowledge.openHome');
   assert.equal(home.cardCount, 3);
   assert.equal(home.problem, '');
