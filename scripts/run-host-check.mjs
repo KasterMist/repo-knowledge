@@ -165,6 +165,29 @@ const installed = spawnSync(
 if (installed.error || installed.status !== 0)
   throw new Error(installed.error?.message ?? installed.stderr);
 console.log(installed.stdout);
+if (process.env.REPO_KNOWLEDGE_ANTIGRAVITY_COMPAT === '1') {
+  const companion = spawnSync(
+    codeExecutable,
+    [
+      cliScript,
+      '--user-data-dir',
+      profile,
+      '--extensions-dir',
+      extensions,
+      '--install-extension',
+      'google.google-antigravity@1.13.0',
+    ],
+    {
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
+      encoding: 'utf8',
+      timeout: 60000,
+    },
+  );
+  if (companion.error || companion.status !== 0)
+    throw new Error(
+      'Official Antigravity 1.13.0 compatibility installation failed',
+    );
+}
 const name = (await readdir(extensions)).find((entry) =>
   entry.toLowerCase().startsWith('kastermist.repo-knowledge-'),
 );
@@ -199,7 +222,9 @@ const child = spawn(
     '--skip-welcome',
     '--skip-release-notes',
     '--disable-telemetry',
-    '--disable-extensions',
+    ...(process.env.REPO_KNOWLEDGE_ANTIGRAVITY_COMPAT === '1'
+      ? []
+      : ['--disable-extensions']),
     // Match the official test-electron runner on disposable Linux CI only.
     // The downloaded archive cannot install a root-owned setuid helper there.
     ...(process.platform === 'linux' && process.env.GITHUB_ACTIONS === 'true'

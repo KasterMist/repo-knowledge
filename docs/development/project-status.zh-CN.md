@@ -1,5 +1,11 @@
 # Repo Knowledge：任务、进度与续接入口
 
+2026-12-04 新任务1/2：新增生成表单后端选择及官方 Antigravity CLI 自动 Wiki＋卡片适配器，保留默认 Codex、预览失效、原生源码确认、取消／超时／观测用量限制、原packet候选校验和无模型找回。支持精确版本1.5.20/1.5.23/1.5.24并检查实际strict回执；全局hooks／可执行插件组件拒绝，纯技能元数据允许。新后端在服务器CLI自动更新至1.5.24后实际生成1篇2卡（40,750ms、15,367 observed tokens、1 observed turn），正式知识不变，可无模型找回。完整检查／精确head CI见本轮PR，不以该记录替代最终CI。任务2增加官方VS Code插件1.13.0在隔离Linux CI中的安装／激活共存检查；真实官方聊天MCP消费和原生确认点击仍未验证，未用CLI冒充。没有Computer Use、用户桌面窗口或发行。详见[指南](../user/antigravity-backend.zh-CN.md)和[新后端实测](evaluation-results/antigravity-adapter-2026-12-04.json)。
+
+2026-12-04 后续：维护者完成29服务器CLI登录后，Linux `agy 1.5.20 / gemini-4-neon-low` 后台真实闭环通过：实际MCP读取→生成1篇2卡→原packet校验导回→独立审阅→自编库确认发布→新对话实际读回新卡。原3卡不变、源码未执行、生成／读取期间源文件和正式快照均不变。3次CLI任务、实际4 observed turns（结构化生成内部2 turns），零客户端重试；不声明硬性单次底层模型请求预算已验证。网络问题定位为后台缺少已有交互代理环境，沿用该环境后成功，不改持久设置。CLI列表未列项目配置，但实际会话已成功调用，不再将其当成失败证据。Windows、VS Code聊天／图形交接及自动生成适配器仍未验收／实现；无发行。见[完整证据](antigravity-acceptance.zh-CN.md)。下方登录前预检属于历史。
+
+2026-12-04 Antigravity 真实闭环推进中，按维护者要求停止前台操作，改为后台。两端独立自编夹具的 SDK status/search/read 和原快照不变已验证；不是 Antigravity 模型调用验收。Linux 已有 CLI 1.5.20，但 models 明确要求登录，项目 `.agents/mcp_config.json` 未出现在 mcp list 中，原因待核对。零模型请求、零迁移／发布。真实读取、生成导回与审阅发布仍未完成，后续先处理认证与服务发现，不重做旧手工测试，见[验收续接](antigravity-acceptance.zh-CN.md)。
+
 已补 Antigravity 生成交接：主页准备经源码确认的任务，在 Antigravity 聊天生成后导回 JSON，复用 Wiki 候选及证据校验。当前需手动发送任务／保存结果，不是一键后台调用；真实 Antigravity 生成及其 SSH 后端验收仍待完成。
 
 Antigravity 接入开发：新增主页“连接 Antigravity”及 Show Antigravity MCP Setup，按选定宿主／仓库预览标准 JSON，共享正式卡片和待审阅修改建议；不自动改配置。完整文章检索、Antigravity 生成后端及其真实对话／SSH 后端验收尚未完成。见[指南](../user/antigravity.zh-CN.md)。
