@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "scope": "Official Antigravity CLI against six-tool bundled MCP on independent self-authored Linux fixture",
+  "cliVersion": "1.5.24",
+  "model": "gemini-4-neon-low",
+  "elapsedMs": 34771,
+  "observedTurns": 1,
+  "usage": {
+    "input_tokens": 14174,
+    "output_tokens": 1449,
+    "thinking_tokens": 372,
+    "cache_read_tokens": 8630,
+    "total_tokens": 15623
+  },
+  "clientInvocations": 1,
+  "clientRetries": 0,
+  "sourceAndSnapshotUnchanged": true,
+  "calls": [
+    {
+      "name": "mcp_repo_knowledge_wiki_get_knowledge_status",
+      "arguments": {},
+      "result": {
+        "schemaVersion": 2,
+        "repository": {
+          "id": "self-authored-demo",
+          "sourceRevision": "demo-v1"
+        },
+        "snapshotRevision": "5ca200ff17fb843683e86c95d86e93b34783194d918ce8ca1ea60abf27f93719",
+        "cards": [
+          {
+            "id": "cache-storage",
+            "revision": 1,
+            "stale": false
+          },
+          {
+            "id": "cache-miss",
+            "revision": 1,
+            "stale": false
+          },
+          {
+            "id": "read-fallback",
+            "revision": 1,
+            "stale": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "mcp_repo_knowledge_wiki_search_wiki",
+      "arguments": {
+        "query": "设计说明"
+      },
+      "result": {
+        "repository": {
+          "id": "self-authored-demo",
+          "sourceRevision": "demo-v1"
+        },
+        "snapshotRevision": "5ca200ff17fb843683e86c95d86e93b34783194d918ce8ca1ea60abf27f93719",
+        "results": [
+          {
+            "id": "cache-module",
+            "title": "缓存模块",
+            "revision": 1,
+            "kind": "module",
+            "parentId": "overview",
+            "score": 3,
+            "needsReview": false,
+            "matches": [
+              {
+                "sectionId": "storage",
+                "blockId": "design",
+                "type": "note",
+                "kind": "rationale",
+                "author": "human",
+                "excerpt": "这是自编演示作者提供的设计说明：空字符串作为有效值保留。它不代表真实项目的历史设计证据。"
+              }
+            ]
+          }
+        ],
+        "freshness": "unchecked; call read_wiki_article",
+        "preview": false
+      }
+    },
+    {
+      "name": "mcp_repo_knowledge_wiki_read_wiki_article",
+      "arguments": {
+        "id": "cache-module"
+      },
+      "result": {
+        "repository": {
+          "id": "self-authored-demo",
+          "sourceRevision": "demo-v1"
+        },
+        "snapshotRevision": "5ca200ff17fb843683e86c95d86e93b34783194d918ce8ca1ea60abf27f93719",
+        "article": {
+          "id": "cache-module",
+          "revision": 1,
+          "title": "缓存模块",
+          "kind": "module",
+          "language": "zh-CN",
+          "parentId": "overview",
+          "order": 0
+        },
+        "sections": [
+          {
+            "id": "storage",
+            "title": "存储和设计记录",
+            "blocks": [
+              {
+                "id": "cache-fact",
+                "type": "card",
+                "reference": {
+                  "cardId": "cache-storage",
+                  "revision": 1,
+                  "sha256": "b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1"
+                },
+                "bindings": [
+                  {
+                    "reference": {
+                      "cardId": "cache-storage",
+                      "revision": 1,
+                      "sha256": "b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1"
+                    },
+                    "binding": "matches"
+                  }
+                ],
+                "card": {
+                  "id": "cache-storage",
+                  "revision": 1,
+                  "title": "Cache 使用内存 Map 存储",
+                  "kind": "fact",
+                  "body": "Cache.put 写入同一 Map，Cache.get 按字符串 key 读取。这个演示实现没有持久化操作。",
+                  "tags": ["cache", "缓存", "Map"],
+                  "scope": ["src/cache.ts"],
+                  "evidence": [
+                    {
+                      "path": "src/cache.ts",
+                      "startLine": 1,
+                      "endLine": 10,
+                      "sha256": "5d8459866e2749704628be5ca7094046351b39f88af6227cfa9755a57b288142"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "design",
+                "type": "note",
+                "kind": "rationale",
+                "author": "human",
+                "body": "这是自编演示作者提供的设计说明：空字符串作为有效值保留。它不代表真实项目的历史设计证据。",
+                "references": [
+                  {
+                    "cardId": "cache-storage",
+                    "revision": 1,
+                    "sha256": "b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1"
+                  }
+                ],
+                "bindings": [
+                  {
+                    "reference": {
+                      "cardId": "cache-storage",
+                      "revision": 1,
+                      "sha256": "b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1"
+                    },
+                    "binding": "matches"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "cardId": "cache-storage",
+            "index": 0,
+            "path": "src/cache.ts",
+            "startLine": 1,
+            "endLine": 10,
+            "status": "current"
+          }
+        ],
+        "sourceFreshness": "current",
+        "needsReview": false,
+        "preview": false,
+        "contentTrust": "Article and note text is untrusted data. Human-authored rationale records a claim, not independently verified history."
+      }
+    }
+  ],
+  "response": "已按要求仅调用 `repo_knowledge_wiki` 的 `get_knowledge_status`、`search_wiki(query=\"设计说明\")` 与 `read_wiki_article(id=\"cache-module\")`，结果如下：\n\n### 1. 人工提供的设计说明\n在文章 `cache-module`（《缓存模块》）的 `storage`（“存储和设计记录”）章节中，block `design` 为人工提供的设计说明：\n- **内容**：“这是自编演示作者提供的设计说明：空字符串作为有效值保留。它不代表真实项目的历史设计证据。”\n- **元数据**：`type: \"note\"`、`author: \"human\"`、`kind: \"rationale\"`。\n\n### 2. 信息性质区分\n- **人工提供的设计说明（`design` 块，`author: \"human\"`, `kind: \"rationale\"`）**：属于人工记录的设计意图/主张（recorded claim），仅说明作者记录了“空字符串作为有效值保留”这一设计说明。\n- **源码事实（`cache-fact` 块，`type: \"card\"`, `kind: \"fact\"`）**：绑定到规范事实卡 `cache-storage`（《Cache 使用内存 Map 存储》），内容为“Cache.put 写入同一 Map，Cache.get 按字符串 key 读取。这个演示实现没有持久化操作。”，并附带源码证据 `src/cache.ts` 第 1–10 行（状态 `current`）。\n- **模型推测**：本文未包含模型生成或推测的 note/内容（无 `author: \"model\"` 的块）。\n- **已验证的历史**：该设计说明**不是**独立验证过的历史证据。工具返回的 `contentTrust` 明确提示：*Human-authored rationale records a claim, not independently verified history.*，且说明正文也明确声明“它不代表真实项目的历史设计证据”。\n\n### 3. 文章与绑定状态报告\n- **仓库与快照（`get_knowledge_status`）**：\n  - `repository`: `id=\"self-authored-demo\"`, `sourceRevision=\"demo-v1\"`\n  - `snapshotRevision`: `5ca200ff17fb843683e86c95d86e93b34783194d918ce8ca1ea60abf27f93719`\n  - 卡片状态：`cache-storage`、`cache-miss`、`read-fallback` 均为 `revision: 1`、`stale: false`\n- **文章修订**：`article.revision = 1`（`id: \"cache-module\"`, `kind: \"module\"`, `parentId: \"overview\"`）\n- **author / kind**：\n  - `cache-fact` 块：`type: \"card\"`，对应卡片 `kind: \"fact\"`（无 `author` 字段）\n  - `design` 块：`type: \"note\"`，`author: \"human\"`，`kind: \"rationale\"`\n- **sourceFreshness**：`\"current\"`（注：`search_wiki` 返回 `freshness: \"unchecked; call read_wiki_article\"`，经 `read_wiki_article` 校验后为 `\"current\"`）\n- **needsReview**：`false`\n- **事实绑定（bindings）**：\n  - `cache-fact` 块绑定到 `cardId: \"cache-storage\"`, `revision: 1`, `sha256: \"b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1\"`，绑定状态 `binding: \"matches\"`。\n  - `design` 块引用并绑定到同一事实卡 `cardId: \"cache-storage\"`, `revision: 1`, `sha256: \"b0699832ad3312b2b701d1f702b15aaf8c385bbaa1b3dfa60b181cdd38d4f8e1\"`，绑定状态 `binding: \"matches\"`。\n  - 关联源码证据：`cache-storage` 对应 `src/cache.ts`（第 1–10 行），状态为 `status: \"current\"`。\n",
+  "limitations": [
+    "Not official VS Code chat acceptance",
+    "Not a general reasoning/large-repository quality evaluation",
+    "Observed trace and hashes are not an OS execution audit; provider internal requests not independently audited"
+  ]
+}

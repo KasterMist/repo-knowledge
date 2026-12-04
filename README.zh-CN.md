@@ -1,12 +1,14 @@
 # Repo Knowledge
 
+开发版 MCP 新增 search_wiki/read_wiki_article，读取v2正式文章与带作者／类型的人工／模型说明，保留规范卡片绑定、实时证据检查和有界只读响应。现在列出6工具，原4卡片工具兼容；不会自动迁移v1。见[指南](docs/user/wiki-mcp.zh-CN.md)，各Agent真实验收另记。
+
 开发版：生成面板现可选择 Codex 或自动调用 Antigravity CLI 生成 Wiki＋卡片，保留源码确认、取消、有界结构化输出、已保存候选找回和独立发布。新适配器已在 Linux CLI 1.5.24 真实生成1篇2卡，正式知识不变。官方 VS Code 聊天消费仍未验收，隔离激活共存 CI 另记。见[后端指南](docs/user/antigravity-backend.zh-CN.md)。
 
 2026-12-04：Linux Antigravity CLI 1.5.20 已通过实际 MCP 读取、真实生成1篇／2卡、校验导回、独立审阅发布自编库及新对话读回。此为 CLI／核心互通验收，不是 VS Code 聊天／图形交接验收，也未新增自动生成适配器。Windows 尚未验收，详见[证据](docs/development/antigravity-acceptance.zh-CN.md)。
 
 已补 Antigravity 生成交接：主页准备经源码确认的任务，在 Antigravity 聊天生成后导回 JSON，复用 Wiki 候选及证据校验。当前需手动发送任务／保存结果，不是一键后台调用；Linux CLI／核心互通证据见上，图形交接验收仍待完成。
 
-Antigravity 接入开发：新增主页“连接 Antigravity”及 Show Antigravity MCP Setup，按选定宿主／仓库预览标准 JSON，共享正式卡片和待审阅修改建议；不自动改配置。完整文章检索、自动生成后端及其 VS Code 聊天／后端位置验收尚未完成。见[指南](docs/user/antigravity.zh-CN.md)。
+Antigravity MCP配置入口按选定宿主／仓库预览标准JSON，不自动改配置。共享卡片与正式Wiki来自同一知识库，生成后端在表单中另行选择。官方VS Code聊天及其后端位置仍未验收。见[指南](docs/user/antigravity.zh-CN.md)。
 
 2026-12-03 收尾（不发行）：T21 本机四组实际评估已完成，显式检索取得人工理由，但自然／独立会话组未调用知识工具，不保证自动学习。T22 两端隔离旧包替换／卸载／重装／外部数据保留通过；同为0.1.0，不宣称新版本号升级。Linux同协议四组、新版本升级及发行候选仍未验证。详见[收尾证据](docs/development/t21-t22-closeout.zh-CN.md)。
 

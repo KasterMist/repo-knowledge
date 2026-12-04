@@ -1,12 +1,14 @@
 # Repo Knowledge
 
+Development MCP adds search_wiki/read_wiki_article for full published v2 articles and labelled human/model notes, with canonical-card bindings, live evidence checks and bounded read-only responses. Six tools are now advertised; the original four card tools remain compatible. v1 is never migrated automatically. See [guide](docs/user/wiki-mcp.zh-CN.md). Agent-specific real acceptance is tracked separately.
+
 Development: the generation form now selects Codex or an automatic Antigravity CLI Wiki-and-card backend, retaining source confirmation, cancellation, bounded structured output, saved-candidate recovery and separate publication. The new adapter generated one article/two cards on Linux CLI 1.5.24 with canonical knowledge unchanged. Official VS Code chat consumption remains unverified; isolated activation coexistence CI is separate. See [backend guide](docs/user/antigravity-backend.zh-CN.md).
 
 2026-12-04: Linux Antigravity CLI 1.5.20 passed bounded real MCP retrieval, generation of one article/two cards, validated candidate import, separately reviewed fixture publication and new-conversation retrieval. This verifies CLI/core interoperability, not the VS Code chat/graphical handoff or an automatic generation adapter. Windows remains unverified. See [evidence](docs/development/antigravity-acceptance.zh-CN.md).
 
 Antigravity generation handoff is available: prepare a source-confirmed task, run it in Antigravity chat, then import bounded JSON through existing Wiki candidate/evidence guards. This is manual handoff, not an automatic generation API. Linux CLI/core evidence is recorded above; graphical handoff acceptance remains pending.
 
-Antigravity development integration: the home/Show Antigravity MCP Setup command previews standard MCP JSON for the selected host/repository. Shared card retrieval and pending update proposals reuse the same canonical store. This does not add an automatic Antigravity generation backend or full article tools; the VS Code chat and its backend location remain unverified. See [guide](docs/user/antigravity.zh-CN.md).
+Antigravity MCP setup previews standard JSON for the selected host/repository without changing configuration. Shared cards and published Wiki use the same canonical store; generation is selected separately in the form. The official VS Code chat and its backend location remain unverified. See [guide](docs/user/antigravity.zh-CN.md).
 
 2026-12-03 closeout (no release): bounded evaluation found explicit retrieval useful but no natural/reuse tool calls in the new Windows sample. Isolated Windows/Linux old-package replacement, uninstall/reinstall and external-data retention passed; both packages still use version 0.1.0, so a new-version upgrade remains unverified. See [evidence](docs/development/t21-t22-closeout.zh-CN.md).
 
