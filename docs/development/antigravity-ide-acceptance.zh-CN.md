@@ -1,5 +1,7 @@
 # Antigravity 官方 VS Code 聊天读取验收
 
+2026-12-05复查：Remote SSH新对话首轮仍未暴露，诊断续问的status／search_wiki／read_wiki_article已逐项展开Arguments／Result，返回相同快照和r3/current。不是冷启动修复或自然检索样本；Windows官方聊天加载模型时OAuth网络超时，尚未验收。[本轮网络和工具详情](antigravity-windows-closeout.zh-CN.md)。
+
 日期：2026-12-04。本次通过官方插件界面实际操作，使用 Windows VS Code 1.117.0 Remote SSH 到 Linux 上的独立自编 Cache 演示。界面报告 Antigravity 扩展宿主 1.14.0，所选模型为 Gemini 4 Neon Medium。未以 CLI 或 SDK 结果代替聊天验收。
 
 ## 结果与可核对依据

@@ -243,6 +243,12 @@
           "scope": "machine",
           "description": "Explicit Antigravity model slug for Wiki and associated-card generation. No automatic model/provider fallback."
         },
+        "repoKnowledge.antigravityIsolatedWindowsProfile": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "description": "Use a dedicated child-process data directory for Antigravity Wiki generation on Windows. Keeps existing plugins enabled and copies no credentials; account reuse depends on the CLI/system credential store. Linux keeps its existing host profile. Disable only to deliberately use the existing Windows CLI profile with its customization checks."
+        },
         "repoKnowledge.codexExecutable": {
           "type": "string",
           "default": "",

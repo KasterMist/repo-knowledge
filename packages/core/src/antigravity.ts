@@ -1,8 +1,8 @@
 import { spawn, execFile } from 'node:child_process';
 import { isAbsolute, join } from 'node:path';
 import { homedir } from 'node:os';
-import { access } from 'node:fs/promises';
-import { KnowledgeError } from './files.js';
+import { access, lstat, realpath, mkdir } from 'node:fs/promises';
+import { KnowledgeError, within } from './files.js';
 import { StringDecoder } from 'node:string_decoder';
 
 export const antigravitySettings = {
@@ -25,6 +25,54 @@ const fail = (code: string) =>
     code,
     `Antigravity: ${code}; no automatic retry or publication`,
   );
+
+/** Only the child receives these paths. Never copy account files or mutate the parent environment. */
+export async function windowsAntigravityEnvironment(
+  directory: string,
+  inherited: NodeJS.ProcessEnv = process.env,
+) {
+  if (!isAbsolute(directory)) throw fail('ANTIGRAVITY_PROFILE_INVALID');
+  try {
+    const info = await lstat(directory);
+    if (!info.isDirectory() || info.isSymbolicLink())
+      throw fail('ANTIGRAVITY_PROFILE_INVALID');
+    const home = await realpath(directory);
+    const roaming = join(home, 'AppData', 'Roaming');
+    const local = join(home, 'AppData', 'Local');
+    for (const path of [join(home, 'AppData'), roaming, local]) {
+      try {
+        await mkdir(path);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      }
+      const child = await lstat(path);
+      if (
+        !child.isDirectory() ||
+        child.isSymbolicLink() ||
+        !within(home, await realpath(path))
+      )
+        throw fail('ANTIGRAVITY_PROFILE_INVALID');
+    }
+    const aliases = new Set(['USERPROFILE', 'HOME', 'APPDATA', 'LOCALAPPDATA']);
+    const preserved = Object.fromEntries(
+      Object.entries(inherited).filter(
+        ([key]) => !aliases.has(key.toUpperCase()),
+      ),
+    );
+    return {
+      home,
+      env: {
+        ...preserved,
+        USERPROFILE: home,
+        HOME: home,
+        APPDATA: roaming,
+        LOCALAPPDATA: local,
+      },
+    };
+  } catch {
+    throw fail('ANTIGRAVITY_PROFILE_INVALID');
+  }
+}
 
 /** Only installed data-only skill bundles are compatible with this backend. */
 export function validateAntigravityPlugins(value: unknown) {
@@ -255,6 +303,7 @@ export async function runAntigravityTurn(options: {
   schema: unknown;
   signal?: AbortSignal;
   env?: NodeJS.ProcessEnv;
+  profileDirectory?: string;
 }) {
   if (
     !isAbsolute(options.command) ||
@@ -262,9 +311,18 @@ export async function runAntigravityTurn(options: {
     !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/u.test(options.model)
   )
     throw fail('ANTIGRAVITY_CONFIGURATION_REQUIRED');
-  // Hooks/plugins may execute outside tool permission checks. Do not inherit them silently.
+  if (options.profileDirectory !== undefined && process.platform !== 'win32')
+    throw fail('ANTIGRAVITY_PROFILE_UNSUPPORTED');
+  const profile =
+    options.profileDirectory !== undefined
+      ? await windowsAntigravityEnvironment(
+          options.profileDirectory,
+          options.env,
+        )
+      : { home: homedir(), env: options.env ?? process.env };
+  // Hooks/plugins may execute outside tool permission checks. Check the child's selected home.
   try {
-    await access(join(homedir(), '.gemini/config/hooks.json'));
+    await access(join(profile.home, '.gemini/config/hooks.json'));
     throw fail('ANTIGRAVITY_CUSTOMIZATIONS_UNSUPPORTED');
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
@@ -277,7 +335,8 @@ export async function runAntigravityTurn(options: {
         windowsHide: true,
         timeout: 10000,
         maxBuffer: 8192,
-        ...(options.env ? { env: options.env } : {}),
+        cwd: options.cwd,
+        env: profile.env,
         ...(options.signal ? { signal: options.signal } : {}),
       },
       (error, stdout) =>
@@ -296,7 +355,8 @@ export async function runAntigravityTurn(options: {
         windowsHide: true,
         timeout: 10000,
         maxBuffer: 65536,
-        ...(options.env ? { env: options.env } : {}),
+        cwd: options.cwd,
+        env: profile.env,
         ...(options.signal ? { signal: options.signal } : {}),
       },
       (error, stdout) =>
@@ -331,6 +391,6 @@ export async function runAntigravityTurn(options: {
       JSON.stringify({ event: 'user', message: { content: options.prompt } }) +
       '\n',
     ...(options.signal ? { signal: options.signal } : {}),
-    ...(options.env ? { env: options.env } : {}),
+    env: profile.env,
   });
 }

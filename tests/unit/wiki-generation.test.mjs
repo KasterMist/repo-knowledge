@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, readdir, mkdir, symlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import {
   KnowledgeStore,
   scanRepository,
@@ -163,6 +164,25 @@ test('Wiki adapter derives model provenance, card bindings and evidence; rejects
       () => validateGeneratedWiki(f.packet, huge, 2),
       code('WIKI_OUTPUT_LIMIT'),
     );
+  }));
+
+test('generation profile cannot contain or live in the repository or knowledge store', () =>
+  setup(async (f) => {
+    const before = await readFile(join(f.store, 'knowledge.json'));
+    for (const profileDirectory of [f.repository, f.store]) {
+      await assert.rejects(
+        generateWikiCandidate({
+          command: process.execPath,
+          cwd: tmpdir(),
+          knowledge: f.knowledge,
+          plan: f.plan,
+          maxPages: 2,
+          antigravity: { model: 'gemini-4-neon-low', profileDirectory },
+        }),
+        code('INVALID_PATH'),
+      );
+    }
+    assert.deepEqual(await readFile(join(f.store, 'knowledge.json')), before);
   }));
 
 test('Wiki candidate saves atomically, reopens without a model, and cannot replace canonical knowledge', () =>
