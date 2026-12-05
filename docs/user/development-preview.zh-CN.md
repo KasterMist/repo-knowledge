@@ -32,7 +32,7 @@ v2 正式 Wiki 提供 search_wiki／read_wiki_article，原 status/search/read/p
 | Windows Remote SSH→Linux | Codex/MCP、Wiki图形工作流；Antigravity CLI及生成面板，官方聊天实际读Wiki | MCP冷启动发现不保证稳定；手工聊天生成导回另验                      |
 | Linux原生编辑器          | 打包宿主CI及服务器CLI安装                                                | 不代表Linux桌面官方Agent对话                                       |
 
-效果评估中知识帮助恢复了人工设计理由，但自然与跨会话调用并非每次发生。多模块生成本轮失败，不能把小演示的成功扩展为大仓库质量保证。当前具体证据与待办见[收尾记录](../development/closeout-2026-12-05.zh-CN.md)。
+效果评估中知识帮助恢复了人工设计理由，但自然与跨会话调用并非每次发生。多模块生成本轮失败，不能把小演示的成功扩展为大仓库质量保证；后续已诊断220行证据越界并补模型约束说明，同源码复验仍超时，见[诊断](../development/generation-quality-diagnostic.zh-CN.md)。当前具体证据与待办见[收尾记录](../development/closeout-2026-12-05.zh-CN.md)。
 
 ## 数据与故障恢复
 
