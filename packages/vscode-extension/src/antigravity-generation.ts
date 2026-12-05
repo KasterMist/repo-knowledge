@@ -4,6 +4,7 @@ import {
   buildGenerationPacket,
   WikiCandidates,
   wikiGenerationOutputJsonSchema,
+  wikiModelSourceContext,
 } from '@repo-knowledge/core';
 import type { ResolveTarget, KnowledgeWorkbench } from './workbench.js';
 export class AntigravityGenerationWorkbench implements vscode.Disposable {
@@ -78,7 +79,8 @@ export class AntigravityGenerationWorkbench implements vscode.Disposable {
                   '生成最多2张新知识卡片及最多3篇关联Wiki文章。只输出符合给定schema的JSON对象，不加Markdown围栏。packetRevision保持原值；证据只能引用packet.sources中的路径和实际行。人工历史理由不得编造，说明用inference块。',
                   'OUTPUT_SCHEMA\n' +
                     JSON.stringify(wikiGenerationOutputJsonSchema()),
-                  'SOURCE_PACKET\n' + JSON.stringify(packet),
+                  '证据每段最多200行，正文提到的导出函数／类必须出现在所引行内。numberedContent的行号前缀不是源码字符，哈希对应原始未编号文本。',
+                  'SOURCE_PACKET\n' + wikiModelSourceContext(packet),
                 ].join('\n\n');
                 await vscode.window.showTextDocument(
                   await vscode.workspace.openTextDocument({

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "five immutable self-authored modules; static review only, not full repository or API reference coverage",
+  "files": [
+    {
+      "path": "src/store.ts",
+      "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d",
+      "bytes": 9291,
+      "lines": 286
+    },
+    {
+      "path": "src/wiki-generation.ts",
+      "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7",
+      "bytes": 18390,
+      "lines": 555
+    },
+    {
+      "path": "src/wiki-reader.ts",
+      "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b",
+      "bytes": 10794,
+      "lines": 319
+    },
+    {
+      "path": "src/wiki-transactions.ts",
+      "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239",
+      "bytes": 6431,
+      "lines": 191
+    },
+    {
+      "path": "src/wiki.ts",
+      "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170",
+      "bytes": 8869,
+      "lines": 280
+    }
+  ],
+  "selectedBytes": 53775,
+  "previousProblemReplay": {
+    "sourceBytesMatch": true,
+    "packetIdentityReboundForIndependentFixture": true,
+    "bodyAndEvidenceUnchanged": true,
+    "errorCode": "WIKI_EVIDENCE_SYMBOL_MISSING"
+  },
+  "unNumberedStrictAttempt": {
+    "maxPages": 3,
+    "errorCode": "WIKI_EVIDENCE_SYMBOL_MISSING",
+    "canonicalUnchanged": true,
+    "usage": "unknown; structured result was not retained; do not count as zero"
+  },
+  "numberedAttempt": {
+    "maxPages": 3,
+    "result": {
+      "candidateId": "2c24d995-bd6e-4372-bde5-66ba79ce417f",
+      "articles": 2,
+      "pages": 3,
+      "state": "wiki-preview",
+      "published": false,
+      "recovered": false,
+      "modelStarted": true,
+      "elapsedMs": 41993,
+      "observedTokens": 36236,
+      "backend": "antigravity",
+      "cliInvocations": 1,
+      "observedTurns": 1
+    },
+    "canonicalUnchanged": true,
+    "recoveredWithoutModel": true,
+    "preview": {
+      "schemaVersion": 2,
+      "repository": {
+        "id": "repo-knowledge-core-slice",
+        "sourceRevision": "7f9114c233ef870ab378aa8e0104157d234bcac3"
+      },
+      "cards": [
+        {
+          "id": "knowledge-store-snapshot-and-proposals",
+          "revision": 1,
+          "title": "KnowledgeStore 快照读取、证据校验与提案落盘",
+          "kind": "fact",
+          "body": "`KnowledgeStore` 负责校验仓库与存储根目录的绝对路径和快照兼容模式（`v1` 或 `wiki-v2`），通过 `snapshot` 检查仓库绑定、防止路径逃逸并解析 `knowledge.json` 生成快照修订号。读取卡片（`read`）与检索（`search`）会结合 `inspect` 校验源码证据路径是否越界、行号范围是否有效及内容哈希是否变化。对于卡片更新提案，`validateProposal` 会核对基础快照与修订号、递增修订号及最新源码证据，`propose` 则在 `proposals` 目录下以独占创建（`wx`）方式落盘并同步刷新。",
+          "tags": ["store", "snapshot", "proposals"],
+          "scope": ["src/store.ts"],
+          "evidence": [
+            {
+              "path": "src/store.ts",
+              "startLine": 15,
+              "endLine": 64,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            },
+            {
+              "path": "src/store.ts",
+              "startLine": 65,
+              "endLine": 137,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            },
+            {
+              "path": "src/store.ts",
+              "startLine": 185,
+              "endLine": 285,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            }
+          ]
+        },
+        {
+          "id": "wiki-schema-binding-and-transactions",
+          "revision": 1,
+          "title": "Wiki v2 模型、卡片绑定与事务语义校验",
+          "kind": "fact",
+          "body": "`wikiSnapshotSchema` 定义了 `schemaVersion: 2` 的 Wiki 快照结构，并约束卡片/文章 ID 唯一性、同级排序唯一性、父子层级无环且深度不超过 8、以及整体字节上限。`bindWikiCard` 为卡片生成含 `cardId`、`revision` 和 `sha256` 的引用；`resolveWikiArticle` 校验文章中各块引用与当前快照卡片是否匹配，若不匹配则标记 `needsReview` 而不替换正文。`prepareWikiUpgrade` 与 `prepareWikiDowngrade` 提供纯函数式的 v1/v2 迁移预览，拒绝会隐式规范化文本或丢弃已有文章的降级。`wikiJournalSchema` 与 `validateWikiTransition` 则对 `migrate-wiki`、`restore-wiki`、`create-wiki`、`remove-wiki`、`edit-note` 与 `rollback-note` 等事务执行语义增量校验。",
+          "tags": ["wiki-schema", "binding", "transactions"],
+          "scope": ["src/wiki.ts", "src/wiki-transactions.ts"],
+          "evidence": [
+            {
+              "path": "src/wiki.ts",
+              "startLine": 82,
+              "endLine": 135,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki.ts",
+              "startLine": 164,
+              "endLine": 222,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki.ts",
+              "startLine": 241,
+              "endLine": 280,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki-transactions.ts",
+              "startLine": 11,
+              "endLine": 32,
+              "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239"
+            },
+            {
+              "path": "src/wiki-transactions.ts",
+              "startLine": 55,
+              "endLine": 190,
+              "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239"
+            }
+          ]
+        },
+        {
+          "id": "wiki-generation-and-readers",
+          "revision": 1,
+          "title": "Wiki 候选生成、暂存与多模式阅读器",
+          "kind": "fact",
+          "body": "`validateGeneratedWiki` 校验模型生成的 Wiki 输出不超过 64 KiB、卡片数不超过上限、每篇文章至少包含一个卡片块且每张生成卡片均被文章引用，并将注释块标记为 `model` 作者与 `inference` 类型。`WikiCandidates` 在存储的 `wiki-candidates` 目录下管理独立不可变候选；`generateWikiCandidate` 在生成前后复核数据包修订号，调用受限后端生成并保存候选。阅读侧提供三种实现：`WikiCandidateReader` 仅读取未发布候选且禁止证据导航；`WikiPreviewReader` 解析预览快照但以 `KnowledgeStore` 规范卡片解析内容并限制单篇最多引用 32 张卡片与 80 条证据；`PublishedWikiReader` 要求快照为 `schemaVersion: 2`，提供目录、词法搜索及受 256 KiB 限制的 `readForAgent` 与 `read` 视图。",
+          "tags": ["wiki-generation", "candidates", "wiki-reader"],
+          "scope": ["src/wiki-generation.ts", "src/wiki-reader.ts"],
+          "evidence": [
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 82,
+              "endLine": 169,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 187,
+              "endLine": 217,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 406,
+              "endLine": 500,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 503,
+              "endLine": 554,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-reader.ts",
+              "startLine": 15,
+              "endLine": 113,
+              "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+            },
+            {
+              "path": "src/wiki-reader.ts",
+              "startLine": 142,
+              "endLine": 293,
+              "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+            }
+          ]
+        }
+      ],
+      "articles": [
+        {
+          "id": "wiki-subsystem-overview",
+          "revision": 1,
+          "title": "知识库存储与 Wiki 子系统概览",
+          "kind": "overview",
+          "language": "zh-CN",
+          "parentId": null,
+          "order": 0,
+          "sections": [
+            {
+              "id": "section-core-storage-and-model",
+              "title": "存储、模型与事务校验",
+              "blocks": [
+                {
+                  "id": "block-store-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "knowledge-store-snapshot-and-proposals",
+                    "revision": 1,
+                    "sha256": "0c979ce0c47d21a9f480541796317743dc79870650908881574b34802cf86b99"
+                  }
+                },
+                {
+                  "id": "block-wiki-schema-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "wiki-schema-binding-and-transactions",
+                    "revision": 1,
+                    "sha256": "4f9d076219d9e64895cba846cfaa5ee867ddddc87cfa8e88772bd7f51f3392c3"
+                  }
+                },
+                {
+                  "id": "block-overview-inference",
+                  "type": "note",
+                  "kind": "inference",
+                  "author": "model",
+                  "body": "推断：所选模块以 `KnowledgeStore` 作为规范快照与证据校验入口，由 `wikiSnapshotSchema`、`bindWikiCard`、`resolveWikiArticle` 定义 v2 Wiki 数据模型与卡片绑定，并通过 `validateWikiTransition` 约束迁移与增删编辑的语义变更。受卡片预算与选定源码范围限制，这些文件导入的底层模块（如文件读写、基础 schema、发布与模型调用适配器）未包含在本次覆盖范围内。",
+                  "references": [
+                    {
+                      "cardId": "knowledge-store-snapshot-and-proposals",
+                      "revision": 1,
+                      "sha256": "0c979ce0c47d21a9f480541796317743dc79870650908881574b34802cf86b99"
+                    },
+                    {
+                      "cardId": "wiki-schema-binding-and-transactions",
+                      "revision": 1,
+                      "sha256": "4f9d076219d9e64895cba846cfaa5ee867ddddc87cfa8e88772bd7f51f3392c3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wiki-generation-and-reading",
+          "revision": 1,
+          "title": "Wiki 生成暂存与阅读器模块",
+          "kind": "module",
+          "language": "zh-CN",
+          "parentId": "wiki-subsystem-overview",
+          "order": 0,
+          "sections": [
+            {
+              "id": "section-generation-and-readers",
+              "title": "Wiki 候选生成与多模式阅读器",
+              "blocks": [
+                {
+                  "id": "block-gen-reader-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "wiki-generation-and-readers",
+                    "revision": 1,
+                    "sha256": "29a75c35320f216d54a9442b7518e2dc133e8564e897295e5fc1276721a320b5"
+                  }
+                },
+                {
+                  "id": "block-gen-reader-inference",
+                  "type": "note",
+                  "kind": "inference",
+                  "author": "model",
+                  "body": "推断：生成与阅读路径在职责上保持隔离——`generateWikiCandidate` 与 `WikiCandidates` 仅将模型输出校验后暂存为不可变候选，`WikiCandidateReader` 仅用于候选预览；`WikiPreviewReader` 校验预览快照但始终以 `KnowledgeStore` 中的规范卡片为准，而 `PublishedWikiReader` 仅在存储完成 v2 迁移后提供已发布文章的检索与阅读。",
+                  "references": [
+                    {
+                      "cardId": "wiki-generation-and-readers",
+                      "revision": 1,
+                      "sha256": "29a75c35320f216d54a9442b7518e2dc133e8564e897295e5fc1276721a320b5"
+                    },
+                    {
+                      "cardId": "knowledge-store-snapshot-and-proposals",
+                      "revision": 1,
+                      "sha256": "0c979ce0c47d21a9f480541796317743dc79870650908881574b34802cf86b99"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "rawReviewStatus": "requires corrections; structural/symbol checks do not imply semantic correctness"
+  },
+  "review": {
+    "reviewer": "development assistant; static source review, no source execution",
+    "originalCandidateId": "2c24d995-bd6e-4372-bde5-66ba79ce417f",
+    "originalResultRetained": true,
+    "corrections": [
+      {
+        "cardId": "knowledge-store-snapshot-and-proposals",
+        "reason": "search ranks cards but does not call inspect; extend cited lines for unchecked-freshness return"
+      },
+      {
+        "cardId": "wiki-generation-and-readers",
+        "reason": "256 KiB bound is applied in readForAgent, not ordinary read"
+      }
+    ],
+    "result": {
+      "candidateId": "b8acbf5d-83d7-4da0-9378-510a899117b8",
+      "articles": 2,
+      "pages": 3,
+      "state": "wiki-preview",
+      "published": false,
+      "recovered": false
+    },
+    "preview": {
+      "schemaVersion": 2,
+      "repository": {
+        "id": "repo-knowledge-core-slice",
+        "sourceRevision": "7f9114c233ef870ab378aa8e0104157d234bcac3"
+      },
+      "cards": [
+        {
+          "id": "knowledge-store-snapshot-and-proposals",
+          "revision": 1,
+          "title": "KnowledgeStore 快照读取、证据校验与提案落盘",
+          "kind": "fact",
+          "body": "`KnowledgeStore` 负责校验仓库与存储根目录的绝对路径和快照兼容模式（`v1` 或 `wiki-v2`），通过 `snapshot` 检查仓库绑定、防止路径逃逸并解析 `knowledge.json` 生成快照修订号。读取卡片（`read`）调用 `inspect` 校验源码证据路径是否越界、行号范围是否有效及内容哈希是否变化；检索（`search`）只返回词法排序和新鲜度未核验提示，必须另行读取卡片校验证据。对于卡片更新提案，`validateProposal` 会核对基础快照与修订号、递增修订号及最新源码证据，`propose` 则在 `proposals` 目录下以独占创建（`wx`）方式落盘并同步刷新。",
+          "tags": ["store", "snapshot", "proposals"],
+          "scope": ["src/store.ts"],
+          "evidence": [
+            {
+              "path": "src/store.ts",
+              "startLine": 15,
+              "endLine": 64,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            },
+            {
+              "path": "src/store.ts",
+              "startLine": 65,
+              "endLine": 137,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            },
+            {
+              "path": "src/store.ts",
+              "startLine": 185,
+              "endLine": 285,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            },
+            {
+              "path": "src/store.ts",
+              "startLine": 119,
+              "endLine": 144,
+              "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+            }
+          ]
+        },
+        {
+          "id": "wiki-schema-binding-and-transactions",
+          "revision": 1,
+          "title": "Wiki v2 模型、卡片绑定与事务语义校验",
+          "kind": "fact",
+          "body": "`wikiSnapshotSchema` 定义了 `schemaVersion: 2` 的 Wiki 快照结构，并约束卡片/文章 ID 唯一性、同级排序唯一性、父子层级无环且深度不超过 8、以及整体字节上限。`bindWikiCard` 为卡片生成含 `cardId`、`revision` 和 `sha256` 的引用；`resolveWikiArticle` 校验文章中各块引用与当前快照卡片是否匹配，若不匹配则标记 `needsReview` 而不替换正文。`prepareWikiUpgrade` 与 `prepareWikiDowngrade` 提供纯函数式的 v1/v2 迁移预览，拒绝会隐式规范化文本或丢弃已有文章的降级。`wikiJournalSchema` 与 `validateWikiTransition` 则对 `migrate-wiki`、`restore-wiki`、`create-wiki`、`remove-wiki`、`edit-note` 与 `rollback-note` 等事务执行语义增量校验。",
+          "tags": ["wiki-schema", "binding", "transactions"],
+          "scope": ["src/wiki.ts", "src/wiki-transactions.ts"],
+          "evidence": [
+            {
+              "path": "src/wiki.ts",
+              "startLine": 82,
+              "endLine": 135,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki.ts",
+              "startLine": 164,
+              "endLine": 222,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki.ts",
+              "startLine": 241,
+              "endLine": 280,
+              "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+            },
+            {
+              "path": "src/wiki-transactions.ts",
+              "startLine": 11,
+              "endLine": 32,
+              "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239"
+            },
+            {
+              "path": "src/wiki-transactions.ts",
+              "startLine": 55,
+              "endLine": 190,
+              "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239"
+            }
+          ]
+        },
+        {
+          "id": "wiki-generation-and-readers",
+          "revision": 1,
+          "title": "Wiki 候选生成、暂存与多模式阅读器",
+          "kind": "fact",
+          "body": "`validateGeneratedWiki` 校验模型生成的 Wiki 输出不超过 64 KiB、卡片数不超过上限、每篇文章至少包含一个卡片块且每张生成卡片均被文章引用，并将注释块标记为 `model` 作者与 `inference` 类型。`WikiCandidates` 在存储的 `wiki-candidates` 目录下管理独立不可变候选；`generateWikiCandidate` 在生成前后复核数据包修订号，调用受限后端生成并保存候选。阅读侧提供三种实现：`WikiCandidateReader` 仅读取未发布候选且禁止证据导航；`WikiPreviewReader` 解析预览快照但以 `KnowledgeStore` 规范卡片解析内容并限制单篇最多引用 32 张卡片与 80 条证据；`PublishedWikiReader` 要求快照为 `schemaVersion: 2`，提供目录、词法搜索和 `read` 视图；`readForAgent` 对完整文章返回结果实施 256 KiB 上限，不能将此上限泛化到普通 `read` 方法。",
+          "tags": ["wiki-generation", "candidates", "wiki-reader"],
+          "scope": ["src/wiki-generation.ts", "src/wiki-reader.ts"],
+          "evidence": [
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 82,
+              "endLine": 169,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 187,
+              "endLine": 217,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 406,
+              "endLine": 500,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-generation.ts",
+              "startLine": 503,
+              "endLine": 554,
+              "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+            },
+            {
+              "path": "src/wiki-reader.ts",
+              "startLine": 15,
+              "endLine": 113,
+              "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+            },
+            {
+              "path": "src/wiki-reader.ts",
+              "startLine": 142,
+              "endLine": 293,
+              "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+            }
+          ]
+        }
+      ],
+      "articles": [
+        {
+          "id": "wiki-subsystem-overview",
+          "revision": 1,
+          "title": "知识库存储与 Wiki 子系统概览",
+          "kind": "overview",
+          "language": "zh-CN",
+          "parentId": null,
+          "order": 0,
+          "sections": [
+            {
+              "id": "section-core-storage-and-model",
+              "title": "存储、模型与事务校验",
+              "blocks": [
+                {
+                  "id": "block-store-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "knowledge-store-snapshot-and-proposals",
+                    "revision": 1,
+                    "sha256": "b9e3480ee217d555d01d1ad860e39574dcc594b8b4e98b90b31a18c8b233e52c"
+                  }
+                },
+                {
+                  "id": "block-wiki-schema-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "wiki-schema-binding-and-transactions",
+                    "revision": 1,
+                    "sha256": "4f9d076219d9e64895cba846cfaa5ee867ddddc87cfa8e88772bd7f51f3392c3"
+                  }
+                },
+                {
+                  "id": "block-overview-inference",
+                  "type": "note",
+                  "kind": "inference",
+                  "author": "model",
+                  "body": "推断：所选模块以 `KnowledgeStore` 作为规范快照与证据校验入口，由 `wikiSnapshotSchema`、`bindWikiCard`、`resolveWikiArticle` 定义 v2 Wiki 数据模型与卡片绑定，并通过 `validateWikiTransition` 约束迁移与增删编辑的语义变更。受卡片预算与选定源码范围限制，这些文件导入的底层模块（如文件读写、基础 schema、发布与模型调用适配器）未包含在本次覆盖范围内。",
+                  "references": [
+                    {
+                      "cardId": "knowledge-store-snapshot-and-proposals",
+                      "revision": 1,
+                      "sha256": "b9e3480ee217d555d01d1ad860e39574dcc594b8b4e98b90b31a18c8b233e52c"
+                    },
+                    {
+                      "cardId": "wiki-schema-binding-and-transactions",
+                      "revision": 1,
+                      "sha256": "4f9d076219d9e64895cba846cfaa5ee867ddddc87cfa8e88772bd7f51f3392c3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wiki-generation-and-reading",
+          "revision": 1,
+          "title": "Wiki 生成暂存与阅读器模块",
+          "kind": "module",
+          "language": "zh-CN",
+          "parentId": "wiki-subsystem-overview",
+          "order": 0,
+          "sections": [
+            {
+              "id": "section-generation-and-readers",
+              "title": "Wiki 候选生成与多模式阅读器",
+              "blocks": [
+                {
+                  "id": "block-gen-reader-card",
+                  "type": "card",
+                  "reference": {
+                    "cardId": "wiki-generation-and-readers",
+                    "revision": 1,
+                    "sha256": "b5d8c2f51af413793061000a0fb9b946c91322f22105f413fd3d2cd3e3a7a301"
+                  }
+                },
+                {
+                  "id": "block-gen-reader-inference",
+                  "type": "note",
+                  "kind": "inference",
+                  "author": "model",
+                  "body": "推断：生成与阅读路径在职责上保持隔离——`generateWikiCandidate` 与 `WikiCandidates` 仅将模型输出校验后暂存为不可变候选，`WikiCandidateReader` 仅用于候选预览；`WikiPreviewReader` 校验预览快照但始终以 `KnowledgeStore` 中的规范卡片为准，而 `PublishedWikiReader` 仅在存储完成 v2 迁移后提供已发布文章的检索与阅读。",
+                  "references": [
+                    {
+                      "cardId": "wiki-generation-and-readers",
+                      "revision": 1,
+                      "sha256": "b5d8c2f51af413793061000a0fb9b946c91322f22105f413fd3d2cd3e3a7a301"
+                    },
+                    {
+                      "cardId": "knowledge-store-snapshot-and-proposals",
+                      "revision": 1,
+                      "sha256": "b9e3480ee217d555d01d1ad860e39574dcc594b8b4e98b90b31a18c8b233e52c"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sourceState": "current",
+    "canonicalUnchanged": true,
+    "modelRequests": 0,
+    "published": false
+  },
+  "limits": [
+    "Two articles/three cards give a bounded subsystem overview, not exhaustive API coverage",
+    "No source execution, performance or correctness reproduction",
+    "New lexical guard recognizes line-leading ASCII exported JS/TS functions/classes (names at least four characters); not semantic entailment or a full parser",
+    "Original reviewed errors and earlier model failures are retained; no automatic model repair or publication",
+    "Success after a prompt presentation change is one sample, not a controlled statistical causal claim"
+  ]
+}

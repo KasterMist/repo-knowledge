@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+2026-12-05 引用质量续接（不发行）：Wiki生成／交接提供编号源码，并拒绝命名导出符号不在引用内的候选。五模块样例生成2篇／3卡，静态审阅修正两处过宽表述并另存未发布候选，保留原输出。MCP配置预览显式预加载只读工具，冷启动可靠性仍未修复；Windows独立宿主等待工作区信任操作。[当前证据](docs/development/final-gates-2026-12-05.zh-CN.md)。
+
 2026-12-05 Windows续接（不发行）：Antigravity Wiki生成默认采用独立子进程数据目录，保留原插件状态；核心profile接口已真实生成1篇／2卡且正式知识未变。Windows官方聊天仍有OAuth网络超时；五模块／两卡候选已保存但有引用支撑问题，语义质量及MCP冷启动可靠性继续保留待办。下方日期段属于历史。见[当前证据和限制](docs/development/antigravity-windows-closeout.zh-CN.md)。
 
 2026-12-05 后续诊断：五模块模型输出引用220行证据，被正确拒绝；现已在模型Schema／提示中说明既有200行限制，运行时校验不变。同源码真实复验超时、无候选，更多模块生成质量仍未通过。见[诊断证据](docs/development/generation-quality-diagnostic.zh-CN.md)。无发行。

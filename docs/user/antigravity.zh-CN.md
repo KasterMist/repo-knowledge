@@ -1,5 +1,7 @@
 # Antigravity MCP 接入（开发版）
 
+2026-12-05：配置预览为5个常用只读工具输出 eager=true；合并 tools 成员后由官方客户端预加载，不自动修改已有配置，写建议工具仍按官方惰性机制调用。可先等待模型／服务就绪并明确只读验证；eager不保证冷启动首轮可靠，首次未暴露和后续成功均应保留。[独立首轮对照与边界](../development/final-gates-2026-12-05.zh-CN.md)。
+
 最新界面实测：官方 VS Code 聊天宿主1.14.0在Remote SSH自编演示中实际调用 status／search_wiki／read_wiki_article，取得正式文章r3、人工说明和current证据，见[验收](../development/antigravity-ide-acceptance.zh-CN.md)。初始会话仍出现过未暴露，不能保证首轮发现；应核对实际工具详情，不能只看安装状态、服务列表或模型自述。官方生成聊天／图形导回和Windows原生不在本次通过范围。
 
 最新开发增量：生成面板已接入自动 Antigravity CLI Wiki＋卡片后端，不再必须手动交接，见[使用与限制](antigravity-backend.zh-CN.md)。以下手工交接仍作为独立备用入口保留。CLI后端与官方VS Code聊天不同，后者实际MCP调用仍未验收。

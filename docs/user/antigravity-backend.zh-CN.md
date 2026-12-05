@@ -1,5 +1,7 @@
 # Antigravity 一键生成后端（开发版）
 
+生成／交接现在以明确行号呈现源码，编号后JSON也受128KiB限制。新候选中命名的已识别导出函数／类须出现在引用范围，否则返回WIKI_EVIDENCE_SYMBOL_MISSING，需缩小表述或提供真正支撑行；不得绕过检查或据此盲目重试。此检查不是完整解析器或语义证明；旧候选仍可读，发布重新校验时也可能被拒绝。五模块实测及另存修订候选见[质量审阅](../development/final-gates-2026-12-05.zh-CN.md)。
+
 生成面板现在可以选择 **Antigravity CLI**，直接生成 Wiki 与关联知识卡片，不再必须复制提示、保存 JSON、手工导回。此入口调用官方 CLI，并非遥控 Antigravity VS Code 插件聊天。
 
 ## 使用
