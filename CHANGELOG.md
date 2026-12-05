@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Default Windows Antigravity Wiki generation to a separate child-process data directory, retaining original plugin enablement and refusing executable customizations in the selected environment. Add an explicit machine-scoped opt-out, path/link/overlap guards and consistent preflight/model environments without copying credentials. Record real CLI/core generation, an initial fresh-directory timeout, unresolved native-chat OAuth networking and a multi-module candidate with a citation-support finding; no new release or broader quality claim. See ADR 0021 and `docs/development/antigravity-windows-closeout.zh-CN.md`.
+
 - Complete the bounded T28 graphical maintenance workflow: human article-note body/Markdown preview, immutable saved-candidate reopening, explicit difference review, separate native publication confirmation, reader/list refresh and monotonic note rollback. Preserve shared facts, attribution and references, reject stale bases and client identity injection. Self-authored Windows-native and Remote SSH note acceptance is recorded separately from packaged-host automation; no model calls or new distribution. Existing card draft/conflict and impact-maintenance paths remain guarded. See `docs/development/t28-final-acceptance.zh-CN.md`.
 
 - Add core-only reviewed Wiki migration and joint article/card transactions under the existing writer lock. Retain raw-byte backups, v3 journals and article exports; revalidate old candidates explicitly after migration, reserve retired IDs, block rollback across later commits and recover prepared markers without rewriting knowledge. Editor/CLI activation remains deferred (ADR 0018).

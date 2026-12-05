@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+2026-12-05 Windows续接（不发行）：Antigravity Wiki生成默认采用独立子进程数据目录，保留原插件状态；核心profile接口已真实生成1篇／2卡且正式知识未变。Windows官方聊天仍有OAuth网络超时；五模块／两卡候选已保存但有引用支撑问题，语义质量及MCP冷启动可靠性继续保留待办。下方日期段属于历史。见[当前证据和限制](docs/development/antigravity-windows-closeout.zh-CN.md)。
+
 2026-12-05 后续诊断：五模块模型输出引用220行证据，被正确拒绝；现已在模型Schema／提示中说明既有200行限制，运行时校验不变。同源码真实复验超时、无候选，更多模块生成质量仍未通过。见[诊断证据](docs/development/generation-quality-diagnostic.zh-CN.md)。无发行。
 
 2026-12-05 当前状态（不发行）：Remote SSH 的 Antigravity 图形生成、候选阅读与无模型找回通过；Linux T21四个独立组完成，自然／显式检索恢复人工理由，独立复用未检索。两端隔离0.1.0→0.2.0测试包升级保留数据，产品版本未改。Windows Antigravity生成因现有可执行插件被拒绝；五模块质量尝试失败、无候选。见[开发版使用入口](docs/user/development-preview.zh-CN.md)及[证据与剩余门禁](docs/development/closeout-2026-12-05.zh-CN.md)。下方日期段为历史。

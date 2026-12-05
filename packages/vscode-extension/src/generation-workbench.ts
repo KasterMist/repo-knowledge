@@ -534,8 +534,18 @@ export class GenerationWorkbench implements vscode.Disposable {
     try {
       guard();
       const antigravity = interaction.backend === 'antigravity';
+      const isolatedWindowsProfile =
+        antigravity &&
+        process.platform === 'win32' &&
+        target.configuration.get<boolean>(
+          'antigravityIsolatedWindowsProfile',
+          true,
+        );
       const backendLabel = antigravity
-        ? 'Antigravity CLI（90秒模型时限、95秒进程超时；结构化模式可能内部追加turn；观测用量上限40000 tokens，不是精确费用上限）'
+        ? 'Antigravity CLI（90秒模型时限、95秒进程超时；结构化模式可能内部追加turn；观测用量上限40000 tokens，不是精确费用上限）' +
+          (isolatedWindowsProfile
+            ? '；本次使用独立Windows数据目录，保留原插件状态，不复制凭据'
+            : '')
         : 'Codex（总时限60秒）';
       const choice = await vscode.window.showWarningMessage(
         `将以下已保存源码发送给本宿主配置的 ${backendLabel} 模型/提供方：\n${plan.files.map((file) => file.path).join('\n')}\n生成 ${plan.options.language} Wiki：最多 3 篇概述/架构/模块文章及 ${interaction.maxPages} 张关联卡片；一次CLI任务、输出64 KiB。仅保存独立候选，未迁移、未发布，不能单独发布关联卡片。不运行源码；失败不自动重试、不自动切换后端。是否开始？`,
@@ -591,6 +601,10 @@ export class GenerationWorkbench implements vscode.Disposable {
       if (contains(target.root, storage) || contains(target.store, storage))
         throw new Error('Wiki scratch must be outside repository and store.');
       await mkdir(storage, { recursive: true });
+      const profileDirectory = isolatedWindowsProfile
+        ? join(storage, 'antigravity-windows-profile')
+        : undefined;
+      if (profileDirectory) await mkdir(profileDirectory, { recursive: true });
       const scratch = await mkdtemp(join(storage, 'wiki-generation-'));
       try {
         interaction.phase?.('running');
@@ -620,7 +634,15 @@ export class GenerationWorkbench implements vscode.Disposable {
                   interaction.signal,
                 ]),
                 assertReady: guard,
-                ...(antigravity ? { antigravity: { model, env } } : {}),
+                ...(antigravity
+                  ? {
+                      antigravity: {
+                        model,
+                        env,
+                        ...(profileDirectory ? { profileDirectory } : {}),
+                      },
+                    }
+                  : {}),
               });
             } finally {
               listener.dispose();

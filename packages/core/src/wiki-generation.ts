@@ -411,9 +411,28 @@ export async function generateWikiCandidate(options: {
   maxPages: number;
   signal?: AbortSignal;
   assertReady?: () => void;
-  antigravity?: { model: string; env?: NodeJS.ProcessEnv };
+  antigravity?: {
+    model: string;
+    env?: NodeJS.ProcessEnv;
+    profileDirectory?: string;
+  };
 }) {
   const started = Date.now();
+  if (options.antigravity?.profileDirectory !== undefined) {
+    const profile = await realpath(options.antigravity.profileDirectory);
+    const repository = await realpath(options.knowledge.repositoryRoot);
+    const store = await realpath(options.knowledge.storeRoot);
+    if (
+      within(repository, profile) ||
+      within(store, profile) ||
+      within(profile, repository) ||
+      within(profile, store)
+    )
+      throw new KnowledgeError(
+        'INVALID_PATH',
+        'Antigravity profile must be separate from repository and knowledge store',
+      );
+  }
   if (
     options.antigravity &&
     (within(
@@ -477,6 +496,9 @@ export async function generateWikiCandidate(options: {
         ...turn,
         model: options.antigravity.model,
         ...(options.antigravity.env ? { env: options.antigravity.env } : {}),
+        ...(options.antigravity.profileDirectory !== undefined
+          ? { profileDirectory: options.antigravity.profileDirectory }
+          : {}),
       })
     : await runRestrictedKnowledgeTurn({ ...turn, timeoutMs: 60000 });
   await recheck();

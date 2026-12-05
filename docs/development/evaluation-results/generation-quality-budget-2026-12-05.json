@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "same five self-authored modules as the diagnostic, not a complete large repository",
+  "files": [
+    {
+      "path": "src/store.ts",
+      "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d",
+      "bytes": 9291,
+      "lines": 286
+    },
+    {
+      "path": "src/wiki-generation.ts",
+      "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7",
+      "bytes": 18390,
+      "lines": 555
+    },
+    {
+      "path": "src/wiki-reader.ts",
+      "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b",
+      "bytes": 10794,
+      "lines": 319
+    },
+    {
+      "path": "src/wiki-transactions.ts",
+      "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239",
+      "bytes": 6431,
+      "lines": 191
+    },
+    {
+      "path": "src/wiki.ts",
+      "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170",
+      "bytes": 8869,
+      "lines": 280
+    }
+  ],
+  "selectedBytes": 53775,
+  "requestedCardLimit": 2,
+  "priorRequestedCardLimit": 8,
+  "sameSourceBytesAndHashes": true,
+  "result": {
+    "candidateId": "1a6e34d5-defe-40c3-9847-e19c3bc5f9de",
+    "articles": 1,
+    "pages": 2,
+    "state": "wiki-preview",
+    "published": false,
+    "recovered": false,
+    "modelStarted": true,
+    "elapsedMs": 53055,
+    "observedTokens": 30559,
+    "backend": "antigravity",
+    "cliInvocations": 1,
+    "observedTurns": 1
+  },
+  "sourceState": "current",
+  "canonicalUnchanged": true,
+  "reopenedWithoutModel": true,
+  "preview": {
+    "schemaVersion": 2,
+    "repository": {
+      "id": "repo-knowledge-core-slice",
+      "sourceRevision": "7f9114c233ef870ab378aa8e0104157d234bcac3"
+    },
+    "cards": [
+      {
+        "id": "wiki-snapshot-and-transactions",
+        "revision": 1,
+        "title": "Wiki v2 快照结构、卡片绑定与事务校验",
+        "kind": "fact",
+        "body": "src/wiki.ts 定义了 schemaVersion 2 的 wikiSnapshotSchema，限制快照大小不超过 1 MiB、最多 64 篇文章、层级深度不超过 8，并校验卡片/文章/章节/块 ID 唯一性、同级排序唯一性以及无环父子层级。文章块分为绑定共享卡片（cardId、revision、sha256）的 card 块和 note 块（context/inference/rationale，其中 rationale 仅允许 author 为 human）。resolveWikiArticle 负责校验卡片绑定状态（matches/changed/missing），不对变更卡片做静默替换；prepareWikiUpgrade 与 prepareWikiDowngrade 提供纯函数式 v1/v2 迁移预览，且降级在存在文章时拒绝执行。src/wiki-transactions.ts 通过 wikiJournalSchema（schemaVersion 3）与 validateWikiTransition 对 migrate-wiki、restore-wiki、create-wiki、remove-wiki、edit-note、rollback-note 六类事务执行语义增量校验，确保每次状态变更严格限定在记录的批次或单条人类注释范围内。",
+        "tags": ["wiki", "schema", "transactions"],
+        "scope": ["src/wiki.ts", "src/wiki-transactions.ts"],
+        "evidence": [
+          {
+            "path": "src/wiki.ts",
+            "startLine": 6,
+            "endLine": 118,
+            "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+          },
+          {
+            "path": "src/wiki.ts",
+            "startLine": 147,
+            "endLine": 280,
+            "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170"
+          },
+          {
+            "path": "src/wiki-transactions.ts",
+            "startLine": 11,
+            "endLine": 191,
+            "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239"
+          }
+        ]
+      },
+      {
+        "id": "wiki-generation-and-reading",
+        "revision": 1,
+        "title": "Wiki 候选生成暂存与发布读取链路",
+        "kind": "fact",
+        "body": "src/store.ts 中的 KnowledgeStore 负责读取并校验仓库绑定的 knowledge.json（支持 v1 与 wiki-v2 模式），提供卡片读取、源码证据实时核验（inspect）、检索、证据定位及提案写入。src/wiki-generation.ts 的 validateGeneratedWiki 与 WikiCandidates 将模型生成的 Wiki 输出（上限 64 KiB、1–3 篇文章、1–8 张卡片）校验并保存到独立的 wiki-candidates 暂存目录，不直接写入 knowledge.json；generateWikiCandidate 在生成前后复检 packetRevision 一致性，WikiCandidateReader 仅提供候选预览读取。src/wiki-reader.ts 区分预览与发布两条读取路径：WikiPreviewReader 仅复用预览文章结构并始终以规范存储中的卡片与源码状态为准，限制单篇最多引用 32 张卡片和 80 条证据；PublishedWikiReader 要求规范快照为 schemaVersion 2，提供目录、词法检索（search）、面向代理的有界读取（readForAgent，上限 256 KiB）以及带快照版本冲突检查的证据定位。",
+        "tags": ["wiki", "generation", "reader", "store"],
+        "scope": [
+          "src/store.ts",
+          "src/wiki-generation.ts",
+          "src/wiki-reader.ts"
+        ],
+        "evidence": [
+          {
+            "path": "src/store.ts",
+            "startLine": 14,
+            "endLine": 115,
+            "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d"
+          },
+          {
+            "path": "src/wiki-generation.ts",
+            "startLine": 72,
+            "endLine": 170,
+            "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+          },
+          {
+            "path": "src/wiki-generation.ts",
+            "startLine": 185,
+            "endLine": 375,
+            "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7"
+          },
+          {
+            "path": "src/wiki-reader.ts",
+            "startLine": 15,
+            "endLine": 145,
+            "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+          },
+          {
+            "path": "src/wiki-reader.ts",
+            "startLine": 150,
+            "endLine": 319,
+            "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b"
+          }
+        ]
+      }
+    ],
+    "articles": [
+      {
+        "id": "wiki-subsystem-architecture",
+        "revision": 1,
+        "title": "Wiki 知识库子系统架构",
+        "kind": "architecture",
+        "language": "zh-CN",
+        "parentId": null,
+        "order": 0,
+        "sections": [
+          {
+            "id": "sec-schema-and-transactions",
+            "title": "数据结构与事务约束",
+            "blocks": [
+              {
+                "id": "blk-card-schema",
+                "type": "card",
+                "reference": {
+                  "cardId": "wiki-snapshot-and-transactions",
+                  "revision": 1,
+                  "sha256": "1494cf5af0e63ebae3a3aebf67957df90122de013d8a91c61c3c162771eac8ab"
+                }
+              }
+            ]
+          },
+          {
+            "id": "sec-generation-and-reading",
+            "title": "候选生成、存储与读取链路",
+            "blocks": [
+              {
+                "id": "blk-card-runtime",
+                "type": "card",
+                "reference": {
+                  "cardId": "wiki-generation-and-reading",
+                  "revision": 1,
+                  "sha256": "806301b94b9e712cb21c61bd2c956d389fbf42767518ce1e3edd4a0b4e1249f7"
+                }
+              },
+              {
+                "id": "blk-inf-isolation",
+                "type": "note",
+                "kind": "inference",
+                "author": "model",
+                "body": "推断：该子系统通过将模型生成结果隔离在 wiki-candidates 暂存区、以带版本与摘要的卡片引用绑定事实，并在读取与事务阶段持续校验快照版本，避免未审核或过期内容直接进入规范知识库。",
+                "references": [
+                  {
+                    "cardId": "wiki-snapshot-and-transactions",
+                    "revision": 1,
+                    "sha256": "1494cf5af0e63ebae3a3aebf67957df90122de013d8a91c61c3c162771eac8ab"
+                  },
+                  {
+                    "cardId": "wiki-generation-and-reading",
+                    "revision": 1,
+                    "sha256": "806301b94b9e712cb21c61bd2c956d389fbf42767518ce1e3edd4a0b4e1249f7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "formatAndReferences": "valid",
+    "citedSelectedFiles": 5,
+    "totalSelectedFiles": 5,
+    "inferenceLabel": "model/inference, not human rationale",
+    "publication": "withheld",
+    "findings": [
+      {
+        "outcome": "needs-review",
+        "cardId": "wiki-generation-and-reading",
+        "claim": "generateWikiCandidate rechecks packetRevision around generation",
+        "sourcePath": "src/wiki-generation.ts",
+        "namedFunctionStartLine": 406,
+        "citedGenerationRanges": [
+          [72, 170],
+          [185, 375]
+        ],
+        "issue": "The selected file supports this claim elsewhere, but the cited excerpts do not include the named function. File-level hash freshness is not sufficient excerpt support."
+      },
+      {
+        "outcome": "coarse-granularity",
+        "issue": "Two cards cover five modules. This is an architecture summary, not fine-grained function or API coverage."
+      }
+    ]
+  },
+  "limitations": [
+    "One successful smaller-output sample does not establish a causal performance improvement or general large-repository quality",
+    "Eight-card timeout and invalid-output attempts remain recorded separately",
+    "Candidate was not corrected, published or substituted for canonical knowledge"
+  ],
+  "sourceExecuted": false,
+  "automaticRetries": 0
+}

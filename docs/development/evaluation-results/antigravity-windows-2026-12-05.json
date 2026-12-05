@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "cliVersion": "1.5.23",
+  "model": "gemini-4-neon-low",
+  "scope": "self-authored two-file Cache fixture; Windows CLI/core",
+  "controlledDefaultProfile": {
+    "temporarilyDisabledPluginCount": 2,
+    "restoredOriginalPluginState": true,
+    "result": {
+      "candidateId": "aae2fdd4-c336-483b-918b-c7f0c2e13cab",
+      "articles": 1,
+      "pages": 2,
+      "state": "wiki-preview",
+      "published": false,
+      "recovered": false,
+      "modelStarted": true,
+      "elapsedMs": 40456,
+      "observedTokens": 15033,
+      "backend": "antigravity",
+      "cliInvocations": 1,
+      "observedTurns": 1
+    }
+  },
+  "isolatedChildPrototype": {
+    "result": {
+      "candidateId": "1a8a01cd-f1ca-478b-96ff-77edb09ce3e8",
+      "articles": 1,
+      "pages": 2,
+      "state": "wiki-preview",
+      "published": false,
+      "recovered": false,
+      "modelStarted": true,
+      "elapsedMs": 64860,
+      "observedTokens": 6760,
+      "backend": "antigravity",
+      "cliInvocations": 1,
+      "observedTurns": 1
+    },
+    "originalPluginsEnabled": true,
+    "sourceBytesUnchanged": true,
+    "canonicalUnchanged": true,
+    "modelFreeReopen": true
+  },
+  "productProfileOption": {
+    "result": {
+      "candidateId": "30beaf72-83c5-46ca-b3f5-80d8ab4e0396",
+      "articles": 1,
+      "pages": 2,
+      "state": "wiki-preview",
+      "published": false,
+      "recovered": false,
+      "modelStarted": true,
+      "elapsedMs": 47366,
+      "observedTokens": 15449,
+      "backend": "antigravity",
+      "cliInvocations": 1,
+      "observedTurns": 1
+    },
+    "originalPluginsEnabled": true,
+    "sourceBytesUnchanged": true,
+    "canonicalUnchanged": true,
+    "modelFreeReopen": true
+  },
+  "firstFreshProductProfileAttempt": {
+    "errorCode": "ANTIGRAVITY_TIMEOUT",
+    "candidateSaved": false,
+    "canonicalUnchanged": true,
+    "usage": "unknown; no valid completion receipt"
+  },
+  "credentialsCopied": false,
+  "originalPluginInventoryUnchanged": true,
+  "modelProviderOrLoginSettingsChanged": false,
+  "limitations": [
+    "A timed-out fresh directory is retained; initialization/network cause is not isolated",
+    "Existing account reuse was observed on this host only, not a promise for other machines",
+    "This is CLI/core verification; native official VS Code chat is separate and was observed signed out"
+  ]
+}
