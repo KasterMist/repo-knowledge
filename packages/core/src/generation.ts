@@ -37,6 +37,9 @@ const referenceSchema = z
     (value) =>
       value.endLine >= value.startLine && value.endLine - value.startLine < 200,
     'Use 1–200 source lines',
+  )
+  .describe(
+    'Inclusive source line range: endLine >= startLine and endLine - startLine < 200 (at most 200 lines). Use multiple focused ranges instead of one oversized range.',
   );
 const pageSchema = z.strictObject({
   id: cardSchema.shape.id,

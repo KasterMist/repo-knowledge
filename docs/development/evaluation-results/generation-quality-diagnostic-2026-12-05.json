@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "Five self-authored production modules; selected source files only, not complete repository",
+  "initialUnknownFailureRetained": "generation-quality-2026-12-05.json",
+  "diagnostic": {
+    "selectedBytes": 53775,
+    "files": [
+      {
+        "path": "src/store.ts",
+        "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d",
+        "bytes": 9291,
+        "lines": 286
+      },
+      {
+        "path": "src/wiki-generation.ts",
+        "sha256": "771e24244a91fcfa3ed9a9adddc5d017b03350e80eb498a925c3676732123fc7",
+        "bytes": 18390,
+        "lines": 555
+      },
+      {
+        "path": "src/wiki-reader.ts",
+        "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b",
+        "bytes": 10794,
+        "lines": 319
+      },
+      {
+        "path": "src/wiki-transactions.ts",
+        "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239",
+        "bytes": 6431,
+        "lines": 191
+      },
+      {
+        "path": "src/wiki.ts",
+        "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170",
+        "bytes": 8869,
+        "lines": 280
+      }
+    ],
+    "errorCode": "WIKI_OUTPUT_INVALID",
+    "generatedArticles": 2,
+    "generatedCards": 5,
+    "observedTurns": 1,
+    "observedTokens": 21598,
+    "validationIssues": [
+      {
+        "code": "custom",
+        "path": ["pages", 2, "evidence", 1],
+        "message": "Use 1–200 source lines"
+      }
+    ],
+    "violations": [
+      {
+        "cardIndex": 2,
+        "cardId": "wiki-candidate-generation-staging",
+        "endLine": 392,
+        "path": "src/wiki-generation.ts",
+        "startLine": 173,
+        "inclusiveLines": 220
+      }
+    ],
+    "canonicalUnchanged": true
+  },
+  "fix": {
+    "runtimeValidationUnchanged": true,
+    "evidenceRangeDescribedInModelSchema": true,
+    "evidenceRangeDescribedInPrompt": true,
+    "outputRepaired": false,
+    "regressionFailedBeforeFix": true,
+    "regressionPassedAfterFix": true
+  },
+  "verification": {
+    "sameSourceBytesAndHashes": true,
+    "errorCode": "ANTIGRAVITY_TIMEOUT",
+    "candidateSaved": false,
+    "canonicalUnchanged": true,
+    "modelUsage": "unknown; no valid completion receipt captured",
+    "automaticRetries": 0
+  },
+  "outcome": "quality gate not passed",
+  "sourceExecuted": false,
+  "published": false,
+  "releaseCreated": false
+}

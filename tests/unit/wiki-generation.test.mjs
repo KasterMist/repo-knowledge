@@ -22,6 +22,13 @@ import { wikiHtml } from '../../packages/vscode-extension/dist/wiki-view.js';
 import { fixture } from '../helpers.mjs';
 
 const code = (expected) => (error) => error.code === expected;
+test('model-facing Wiki schema communicates the evidence range constraint omitted by JSON Schema refinements', () => {
+  const evidence =
+    wikiGenerationOutputJsonSchema().properties.pages.items.properties.evidence
+      .items;
+  assert.match(evidence.description, /200/u);
+  assert.match(evidence.description, /endLine >= startLine/u);
+});
 test('malformed model Wiki output has a fixed classification without disclosing response text', () => {
   assert.throws(
     () =>
