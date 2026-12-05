@@ -337,5 +337,7 @@ test('shipped browser script sends no startup work, binds form/plan, invalidates
   );
   assert.ok(html.includes('&lt;script&gt;evil()&lt;/script&gt;'));
   assert.match(html, /default-src 'none'/u);
+  assert.match(html, /Codex 单次模型任务最多 60 秒/u);
+  assert.match(html, /Antigravity CLI 模型时限 90 秒、进程上限 95 秒/u);
   assert.doesNotMatch(html, /https?:|command:|unsafe-inline|innerHTML/u);
 });

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "host": "Windows VS Code Remote SSH to Linux",
+  "fixture": "self-authored Cache demo",
+  "backend": "Antigravity CLI",
+  "model": "gemini-4-neon-low",
+  "source": {
+    "fileCount": 2,
+    "bytes": 504,
+    "coverageComplete": true
+  },
+  "nativeSourceConfirmationCancelledFirst": true,
+  "result": {
+    "candidateId": "05c47787-0095-41a3-aed6-204ce8e6acff",
+    "articles": 1,
+    "pages": 2,
+    "state": "wiki-preview",
+    "published": false,
+    "elapsedMs": 49992,
+    "observedTokens": 15912,
+    "backend": "antigravity",
+    "cliInvocations": 1,
+    "observedTurns": 1
+  },
+  "reader": {
+    "opened": true,
+    "title": "缓存存取与读取回退结构",
+    "unpublishedLabel": true,
+    "sourceEvidenceCurrent": true
+  },
+  "recovery": {
+    "sameCandidateId": true,
+    "recovered": true,
+    "modelStarted": false,
+    "published": false
+  },
+  "independentVerification": {
+    "canonicalSha256": "9c162d7797fc20cf98c719bd3424ffe44f056f6d44752cb0adedea3c14fb6d3a",
+    "articles": 2,
+    "cards": 3,
+    "sourceHashesCurrent": true,
+    "committedHistoryUnchanged": true
+  },
+  "windows": {
+    "cliVersion": "1.5.23",
+    "modelsListSucceeded": true,
+    "generationErrorCode": "ANTIGRAVITY_CUSTOMIZATIONS_UNSUPPORTED",
+    "generationRejectedBeforeModel": true,
+    "enabledExecutablePluginComponentsDetected": true,
+    "userConfigurationChanged": false
+  },
+  "limitations": [
+    "Automatic CLI backend is not automation of the official VS Code chat generation interface",
+    "Windows native generation and official chat remain unverified",
+    "Cold-start MCP discovery cause remains unresolved"
+  ]
+}

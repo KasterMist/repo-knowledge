@@ -94,7 +94,7 @@ ${input('exclude', '排除范围 / Exclude', 'maxlength="8192"')}
 ${input('maxFiles', '最多文件数', 'type="number" min="1" max="200" required')}
 ${input('maxKiB', '总读取上限 KiB', 'type="number" min="1" max="2048" required')}
 <label for="maxPages">最多候选卡片</label><select id="maxPages"><option value="2">2</option><option value="4">4</option><option value="8">8</option></select>
-<p class="full muted">相对 POSIX glob，以逗号分隔，支持 *、**、?。每文件最多 64 KiB，敏感路径和符号链接始终排除。单次模型任务最多 60 秒，输出上限 64 KiB；不是精确费用上限。</p>
+<p class="full muted">相对 POSIX glob，以逗号分隔，支持 *、**、?。每文件最多 64 KiB，敏感路径和符号链接始终排除。Codex 单次模型任务最多 60 秒；Antigravity CLI 模型时限 90 秒、进程上限 95 秒、完整链路约 100 秒。输出上限 64 KiB；不是精确费用上限。</p>
 <div class="full"><button id="preview" type="submit">预览源码范围</button></div></form>
 <h2>本次源码清单</h2><p id="summary">尚未扫描；打开页面不会请求模型。</p><ul id="files"></ul>
 <button id="generate" type="button" disabled>确认并生成候选</button><button id="cancel" type="button" disabled>取消当前操作</button>

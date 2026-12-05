@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "fixtureOnly": true,
+  "versionStamp": "0.2.0 applied only in isolated temporary package copy",
+  "productVersionChanged": false,
+  "releaseCreated": false,
+  "windows": {
+    "schemaVersion": 1,
+    "platform": "win32",
+    "oldVsixSha256": "b2c10ce88485abdaf43d5a7d323b59e712ef59df5c55bd3aa233a6960cb92745",
+    "newVsixSha256": "4e9e19062f4404a2dc3882cd9b3adf5b2cd6a342971fba02f1641667bd9189db",
+    "oldInstalled": true,
+    "developmentReplacementInstalled": true,
+    "differentBinary": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "externalKnowledgeUnchanged": true,
+    "userSettingsUnchanged": true,
+    "oldVersion": "0.1.0",
+    "newVersion": "0.2.0",
+    "sameProductVersionReplacement": false,
+    "newerVersionUpgrade": true,
+    "modelRequests": 0,
+    "activationTested": false
+  },
+  "linux": {
+    "schemaVersion": 1,
+    "platform": "linux",
+    "oldVsixSha256": "b2c10ce88485abdaf43d5a7d323b59e712ef59df5c55bd3aa233a6960cb92745",
+    "newVsixSha256": "4e9e19062f4404a2dc3882cd9b3adf5b2cd6a342971fba02f1641667bd9189db",
+    "oldInstalled": true,
+    "developmentReplacementInstalled": true,
+    "differentBinary": true,
+    "uninstalled": true,
+    "reinstalled": true,
+    "externalKnowledgeUnchanged": true,
+    "userSettingsUnchanged": true,
+    "oldVersion": "0.1.0",
+    "newVersion": "0.2.0",
+    "sameProductVersionReplacement": false,
+    "newerVersionUpgrade": true,
+    "modelRequests": 0,
+    "activationTested": false
+  },
+  "limitations": [
+    "Installation lifecycle only; no claim of a released 0.2.0 or future release candidate acceptance",
+    "No activation of old M1 against v2 knowledge, no downgrade compatibility claim"
+  ]
+}

@@ -1,5 +1,7 @@
 # Repo Knowledge
 
+2026-12-05 当前状态（不发行）：Remote SSH 的 Antigravity 图形生成、候选阅读与无模型找回通过；Linux T21四个独立组完成，自然／显式检索恢复人工理由，独立复用未检索。两端隔离0.1.0→0.2.0测试包升级保留数据，产品版本未改。Windows Antigravity生成因现有可执行插件被拒绝；五模块质量尝试失败、无候选。见[开发版使用入口](docs/user/development-preview.zh-CN.md)及[证据与剩余门禁](docs/development/closeout-2026-12-05.zh-CN.md)。下方日期段为历史。
+
 2026-12-04：官方 Antigravity VS Code 聊天（宿主1.14.0、Gemini 4 Neon Medium）已在自编 Remote SSH 演示中实际调用 status/search_wiki/read_wiki_article；逐项展开参数／返回，确认正式文章r3、源码证据current和人工理由归因。初始“工具未暴露”答复保留，首轮可靠性及图形生成交接仍单独验收。见[记录](docs/development/antigravity-ide-acceptance.zh-CN.md)。无发行。
 
 开发版 MCP 新增 search_wiki/read_wiki_article，读取v2正式文章与带作者／类型的人工／模型说明，保留规范卡片绑定、实时证据检查和有界只读响应。现在列出6工具，原4卡片工具兼容；不会自动迁移v1。见[指南](docs/user/wiki-mcp.zh-CN.md)，各Agent真实验收另记。
