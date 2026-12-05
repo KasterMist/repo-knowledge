@@ -10,6 +10,7 @@ import {
   buildGenerationPacket,
   validateGeneratedWiki,
   wikiGenerationOutputJsonSchema,
+  wikiModelSourceContext,
   WikiCandidates,
   WikiCandidateReader,
   generateWikiCandidate,
@@ -23,6 +24,72 @@ import { wikiHtml } from '../../packages/vscode-extension/dist/wiki-view.js';
 import { fixture } from '../helpers.mjs';
 
 const code = (expected) => (error) => error.code === expected;
+test('numbered Wiki context preserves original packet and hashes and bounds the transmitted representation', () =>
+  setup(async (f) => {
+    const original = JSON.stringify(f.packet);
+    const numbered = JSON.parse(wikiModelSourceContext(f.packet));
+    for (let i = 0; i < f.packet.sources.length; i++) {
+      assert.equal(numbered.sources[i].sha256, f.packet.sources[i].sha256);
+      assert.equal(numbered.sources[i].content, undefined);
+      assert.equal(
+        numbered.sources[i].numberedContent
+          .split('\n')
+          .map((line) => line.slice(line.indexOf('|') + 1))
+          .join('\n'),
+        f.packet.sources[i].content,
+      );
+    }
+    assert.equal(JSON.stringify(f.packet), original);
+    assert.throws(
+      () =>
+        wikiModelSourceContext({
+          ...f.packet,
+          sources: [{ ...f.packet.sources[0], content: '\n'.repeat(40000) }],
+        }),
+      code('GENERATION_INPUT_LIMIT'),
+    );
+  }));
+test('Wiki generation rejects named exported symbols absent from cited ranges, then accepts focused supporting evidence', () =>
+  setup(async (f) => {
+    await writeFile(
+      join(f.repository, 'src', 'symbols.ts'),
+      'export function commitKnowledge() {\n  return "saved";\n}\n\nexport function readKnowledge() { return "read"; }\n',
+    );
+    const plan = await scanRepository(f.repository, f.store, {
+      ...defaultScanOptions,
+      include: ['src/**/*.ts'],
+      exclude: [],
+    });
+    const packet = await buildGenerationPacket(f.knowledge, plan);
+    const value = output(packet);
+    value.pages[0].body = 'commitKnowledge 返回 saved。';
+    value.pages[0].evidence = [
+      { path: 'src/symbols.ts', startLine: 5, endLine: 5 },
+    ];
+    await assert.rejects(
+      new WikiCandidates(f.knowledge).save(plan, packet, value, 2),
+      code('WIKI_EVIDENCE_SYMBOL_MISSING'),
+    );
+    assert.equal((await new WikiCandidates(f.knowledge).list()).length, 0);
+    value.pages[0].evidence = [
+      { path: 'src/symbols.ts', startLine: 1, endLine: 3 },
+    ];
+    assert.equal(validateGeneratedWiki(packet, value, 2).cards.length, 1);
+    value.articles[0].sections[0].blocks[1].body =
+      'readKnowledge 实现其他读取策略。';
+    assert.throws(
+      () => validateGeneratedWiki(packet, value, 2),
+      code('WIKI_EVIDENCE_SYMBOL_MISSING'),
+    );
+    value.articles[0].sections[0].blocks[1].body =
+      'commitKnowledge 可能用于保存。';
+    assert.equal(validateGeneratedWiki(packet, value, 2).cards.length, 1);
+    value.pages[0].body =
+      'readKnowledgeExtra 是未知外部标识，不应与 readKnowledge 部分匹配。';
+    // Exact identifier matching must not confuse a longer identifier with its prefix.
+    value.pages[0].body = 'readKnowledgeExtra 是未知外部标识。';
+    assert.equal(validateGeneratedWiki(packet, value, 2).cards.length, 1);
+  }));
 test('model-facing Wiki schema communicates the evidence range constraint omitted by JSON Schema refinements', () => {
   const evidence =
     wikiGenerationOutputJsonSchema().properties.pages.items.properties.evidence

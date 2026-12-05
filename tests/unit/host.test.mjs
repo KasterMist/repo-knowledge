@@ -142,6 +142,15 @@ test('Antigravity standard MCP JSON preserves Unicode and shell metacharacters a
             '--store',
             base + '/store',
           ],
+          tools: Object.fromEntries(
+            [
+              'get_knowledge_status',
+              'search_knowledge',
+              'read_knowledge',
+              'search_wiki',
+              'read_wiki_article',
+            ].map((name) => [name, { eager: true }]),
+          ),
         },
       },
     });

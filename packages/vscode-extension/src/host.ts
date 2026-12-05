@@ -114,6 +114,15 @@ export function antigravityConfiguration(
           repo_knowledge: {
             command,
             args: [server, '--repository', repository, '--store', store],
+            tools: Object.fromEntries(
+              [
+                'get_knowledge_status',
+                'search_knowledge',
+                'read_knowledge',
+                'search_wiki',
+                'read_wiki_article',
+              ].map((name) => [name, { eager: true }]),
+            ),
           },
         },
       },
