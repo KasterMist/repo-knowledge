@@ -1,8 +1,10 @@
 # Repo Knowledge
 
+2026-12-04: official Antigravity VS Code chat (host 1.14.0, Gemini 4 Neon Medium) actually called status/search_wiki/read_wiki_article on a self-authored Remote SSH fixture. Expanded tool arguments/results confirm published article r3, current evidence and human rationale attribution. Initial tool-unavailable replies are retained; first-turn reliability and graphical generation handoff remain separate gates. See [acceptance](docs/development/antigravity-ide-acceptance.zh-CN.md). No release.
+
 Development MCP adds search_wiki/read_wiki_article for full published v2 articles and labelled human/model notes, with canonical-card bindings, live evidence checks and bounded read-only responses. Six tools are now advertised; the original four card tools remain compatible. v1 is never migrated automatically. See [guide](docs/user/wiki-mcp.zh-CN.md). Agent-specific real acceptance is tracked separately.
 
-Development: the generation form now selects Codex or an automatic Antigravity CLI Wiki-and-card backend, retaining source confirmation, cancellation, bounded structured output, saved-candidate recovery and separate publication. The new adapter generated one article/two cards on Linux CLI 1.5.24 with canonical knowledge unchanged. Official VS Code chat consumption remains unverified; isolated activation coexistence CI is separate. See [backend guide](docs/user/antigravity-backend.zh-CN.md).
+Development: the generation form now selects Codex or an automatic Antigravity CLI Wiki-and-card backend, retaining source confirmation, cancellation, bounded structured output, saved-candidate recovery and separate publication. The new adapter generated one article/two cards on Linux CLI 1.5.24 with canonical knowledge unchanged. Official VS Code chat reading evidence is separate above; graphical generation handoff remains unverified. See [backend guide](docs/user/antigravity-backend.zh-CN.md).
 
 2026-12-04: Linux Antigravity CLI 1.5.20 passed bounded real MCP retrieval, generation of one article/two cards, validated candidate import, separately reviewed fixture publication and new-conversation retrieval. This verifies CLI/core interoperability, not the VS Code chat/graphical handoff or an automatic generation adapter. Windows remains unverified. See [evidence](docs/development/antigravity-acceptance.zh-CN.md).
 

@@ -1,8 +1,10 @@
 # Repo Knowledge
 
+2026-12-04：官方 Antigravity VS Code 聊天（宿主1.14.0、Gemini 4 Neon Medium）已在自编 Remote SSH 演示中实际调用 status/search_wiki/read_wiki_article；逐项展开参数／返回，确认正式文章r3、源码证据current和人工理由归因。初始“工具未暴露”答复保留，首轮可靠性及图形生成交接仍单独验收。见[记录](docs/development/antigravity-ide-acceptance.zh-CN.md)。无发行。
+
 开发版 MCP 新增 search_wiki/read_wiki_article，读取v2正式文章与带作者／类型的人工／模型说明，保留规范卡片绑定、实时证据检查和有界只读响应。现在列出6工具，原4卡片工具兼容；不会自动迁移v1。见[指南](docs/user/wiki-mcp.zh-CN.md)，各Agent真实验收另记。
 
-开发版：生成面板现可选择 Codex 或自动调用 Antigravity CLI 生成 Wiki＋卡片，保留源码确认、取消、有界结构化输出、已保存候选找回和独立发布。新适配器已在 Linux CLI 1.5.24 真实生成1篇2卡，正式知识不变。官方 VS Code 聊天消费仍未验收，隔离激活共存 CI 另记。见[后端指南](docs/user/antigravity-backend.zh-CN.md)。
+开发版：生成面板现可选择 Codex 或自动调用 Antigravity CLI 生成 Wiki＋卡片，保留源码确认、取消、有界结构化输出、已保存候选找回和独立发布。新适配器已在 Linux CLI 1.5.24 真实生成1篇2卡，正式知识不变。官方聊天读取证据另见上方，图形生成交接仍未验收。见[后端指南](docs/user/antigravity-backend.zh-CN.md)。
 
 2026-12-04：Linux Antigravity CLI 1.5.20 已通过实际 MCP 读取、真实生成1篇／2卡、校验导回、独立审阅发布自编库及新对话读回。此为 CLI／核心互通验收，不是 VS Code 聊天／图形交接验收，也未新增自动生成适配器。Windows 尚未验收，详见[证据](docs/development/antigravity-acceptance.zh-CN.md)。
 

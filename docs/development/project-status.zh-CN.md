@@ -1,5 +1,7 @@
 # Repo Knowledge：任务、进度与续接入口
 
+2026-12-04 官方聊天续接：经授权使用 Computer Use，在独立自编 Remote SSH 窗口完成官方 Antigravity VS Code 聊天（界面宿主1.14.0、Gemini 4 Neon Medium）真实 status／search_wiki／read_wiki_article 读取，逐项展开参数与原始返回；cache-module r3/current、绑定matches，人工理由正确归因。两次初始未暴露保留，成功续问不是自然检索样本，也未确定初始根因。源码／原两篇三卡及四条历史独立核对未变。详见[界面证据](antigravity-ide-acceptance.zh-CN.md)。原任务2的官方聊天读取门禁本次通过；图形生成交接、Windows原生及大仓库质量仍未覆盖。没有改业务库／全局配置，无发行。下方日期段为历史，不再将官方聊天读取统一写为未验收。
+
 2026-12-04 本轮验收：完整检查170单测／7集成及实际VSIX通过。29服务器独立自编v2库的打包六工具SDK检查通过；官方Antigravity CLI 1.5.24／gemini-4-neon-low 一次实际调用status、search_wiki（设计说明）、read_wiki_article（cache-module），34,771ms，正确返回human/rationale、r1、current、needsReview=false，并区分人工记录与历史证明；源码与正式快照未变。见[脱敏轨迹](evaluation-results/wiki-mcp-2026-12-04.json)。原任务1在[PR #83](https://github.com/KasterMist/repo-knowledge/pull/83)五项CI通过并合并，含官方1.13.0隔离激活共存；其官方聊天验收仍未通过。本轮不操作桌面、不发行；精确head CI与合并由新PR记录。
 
 后续任务推进：新增 search_wiki／read_wiki_article，Agent可检索正式文章、读取完整章节和人工／模型说明，保留来源标签、规范事实绑定及实时证据状态；v1拒绝新文章工具而不迁移，旧4工具兼容，总计6工具。检索仅对正式快照，失配引用不替换新卡正文，快照竞态／过大响应拒绝。自编边界测试已通过；完整检查、打包协议、真实Agent及精确head CI由本轮证据／PR记录。Antigravity官方聊天仍缺实际界面会话，不因本次后台工作而标记通过；继续不操作用户桌面、不发行。见[Wiki MCP指南](../user/wiki-mcp.zh-CN.md)。
