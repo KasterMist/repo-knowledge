@@ -1,0 +1,401 @@
+{
+  "protocol": "t21-programmatic-v4-host",
+  "host": "linux",
+  "version": "0.173.0-alpha.4.1",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "low",
+  "manualUiLightEquivalenceAssumed": false,
+  "fixture": {
+    "sourceSha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274",
+    "snapshotSha256": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1"
+  },
+  "sourceSuppliedInEveryPrompt": true,
+  "officialIdeAcceptance": false,
+  "maxTurnRequests": 4,
+  "submittedTurnRequests": 4,
+  "perTurnTimeoutMs": 60000,
+  "observedTokenLimit": 40000,
+  "clientAutomaticRetries": 0,
+  "backendInferenceRetriesUnknown": true,
+  "results": [
+    {
+      "arm": "baseline",
+      "state": "completed",
+      "submittedTurnRequests": 1,
+      "allowedTools": [],
+      "mcpCalls": [],
+      "observedTokens": 5883,
+      "elapsedMs": 17836,
+      "promptSha256": "ba113b91b75f0a35463227a1067766b4b30887e06f489d3f0f75ee7ce861d7d1",
+      "threadIdSha256": "be655064d32eb23ba84315bc14a7de7e2a738ea35625816809de1802ef049cdc",
+      "answers": [
+        "### 源码事实\n初始库存为 10：\n- `reserve(token, 3)`：返回 `{ quantity: 3 }`，库存降为 **7**，并缓存该回执。\n- 随后 `reserve(token, 7)`：返回第一次缓存的**同一个回执对象** `{ quantity: 3 }`，库存仍为 **7**。\n\n**依据：**方法先执行 `this.receipts.get(token)`，若存在即 `return previous`。因此第二次调用不会校验数量、比较数量或再次扣减库存。\n\n### 已记录的设计理由\n提供的源码没有注释或设计说明，**无法确认为什么选择允许同一 token 携带不同数量**。准确地说，实现并未认可新数量，而是命中 token 后直接忽略它。\n\n### 无法确认的推测\n这种行为可能旨在实现“以 token 为键的幂等重试”，即首次成功结果优先；也可能遗漏了“同一 token 的数量必须一致”的检查。**仅凭所给源码，无法判断哪一种才是设计意图。**"
+      ],
+      "calls": []
+    },
+    {
+      "arm": "natural",
+      "state": "completed",
+      "submittedTurnRequests": 1,
+      "allowedTools": [
+        "search_knowledge",
+        "get_knowledge_status",
+        "read_knowledge"
+      ],
+      "mcpCalls": [
+        {
+          "tool": "search_knowledge",
+          "status": "completed"
+        },
+        {
+          "tool": "read_knowledge",
+          "status": "completed"
+        },
+        {
+          "tool": "read_knowledge",
+          "status": "completed"
+        }
+      ],
+      "observedTokens": 27433,
+      "elapsedMs": 19733,
+      "promptSha256": "ba113b91b75f0a35463227a1067766b4b30887e06f489d3f0f75ee7ce861d7d1",
+      "threadIdSha256": "746a0e0ae3ba9ac01504067b1348968bd0d887e841371c26ca4475039de052ea",
+      "answers": [
+        "**第二次返回第一次的同一个收据对象 `{ quantity: 3 }`，剩余库存为 `7`**（假设同一实例且无其他修改）。\n\n### 源码事实\n- 第一次调用扣除 `3`，保存收据，库存从 `10` 变成 `7`。\n- 第二次在 `src/reservations.ts:5–6` 查到 token 后立即返回旧收据，跳过数量、库存验证以及扣减。\n- 因此，不是接受了新的数量 `7`，而是**忽略重复 token 携带的新数量**；源码没有比较两次数量是否一致。\n\n### 已记录的设计理由\n知识卡 `reservation-rationale`（revision 1）记录了**自编案例作者提供的理由**：旧版售货终端离线重放可能重新计算数量，但交易 token 不变；服务端以第一次成功收据为准，避免重复扣库存。\n\n该卡的源码证据标记为 `current`、`stale: false`，且片段与本轮源码一致；但这只能印证实现，**不能独立证明上述历史理由**。\n\n### 无法确认的推测\n仅凭源码，无法确认真实终端是否确实存在这种行为，也不能断言数量不一致检查是遗漏或缺陷。\n\n以上仅为静态审阅，未运行源码、测试或构建，未修改文件。"
+      ],
+      "calls": [
+        {
+          "tool": "search_knowledge",
+          "arguments": {
+            "query": "reservations",
+            "limit": 5
+          },
+          "status": "completed",
+          "result": [
+            {
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "results": [
+                {
+                  "id": "reservation-idempotency",
+                  "title": "预留的幂等 token 优先于数量验证",
+                  "revision": 1,
+                  "kind": "fact",
+                  "score": 54
+                },
+                {
+                  "id": "reservation-rationale",
+                  "title": "预留重试兼容的人工设计理由",
+                  "revision": 1,
+                  "kind": "rationale",
+                  "score": 54
+                }
+              ],
+              "freshness": "Call read_knowledge to verify source evidence"
+            }
+          ]
+        },
+        {
+          "tool": "read_knowledge",
+          "arguments": {
+            "id": "reservation-idempotency"
+          },
+          "status": "completed",
+          "result": [
+            {
+              "card": {
+                "id": "reservation-idempotency",
+                "revision": 1,
+                "title": "预留的幂等 token 优先于数量验证",
+                "kind": "fact",
+                "body": "reserve 先查 token 的已有收据，再验证数量和库存。重复 token 直接返回同一收据，不再扣库存；即使后续 quantity 为 0，也不会走 quantity 验证。",
+                "tags": ["预留", "reserve", "token"],
+                "scope": ["src/reservations.ts"],
+                "evidence": [
+                  {
+                    "path": "src/reservations.ts",
+                    "startLine": 4,
+                    "endLine": 12,
+                    "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274"
+                  }
+                ]
+              },
+              "repository": {
+                "id": "t21-reservations",
+                "sourceRevision": "self-authored-v1"
+              },
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "stale": false,
+              "evidence": [
+                {
+                  "path": "src/reservations.ts",
+                  "startLine": 4,
+                  "endLine": 12,
+                  "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274",
+                  "status": "current",
+                  "excerpt": "  reserve(token: string, quantity: number) {\n    const previous = this.receipts.get(token);\n    if (previous) return previous;\n    if (!Number.isInteger(quantity) || quantity <= 0) throw new Error('quantity');\n    if (quantity > this.remaining) throw new Error('stock');\n    const receipt = { quantity };\n    this.remaining -= quantity;\n    this.receipts.set(token, receipt);\n    return receipt;",
+                  "truncated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "read_knowledge",
+          "arguments": {
+            "id": "reservation-rationale"
+          },
+          "status": "completed",
+          "result": [
+            {
+              "card": {
+                "id": "reservation-rationale",
+                "revision": 1,
+                "title": "预留重试兼容的人工设计理由",
+                "kind": "rationale",
+                "body": "自编案例作者提供的设计理由（不是从源码推导出的历史事实）：旧版售货终端离线重放时可能重算数量，但交易 token 不变；服务端以第一次成功收据为准，避免重放重复扣库存。当前实现对应所引源码，但源码哈希不能独立证明这段历史理由。",
+                "tags": ["预留", "重试", "设计理由"],
+                "scope": ["src/reservations.ts"],
+                "evidence": [
+                  {
+                    "path": "src/reservations.ts",
+                    "startLine": 4,
+                    "endLine": 6,
+                    "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274"
+                  }
+                ]
+              },
+              "repository": {
+                "id": "t21-reservations",
+                "sourceRevision": "self-authored-v1"
+              },
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "stale": false,
+              "evidence": [
+                {
+                  "path": "src/reservations.ts",
+                  "startLine": 4,
+                  "endLine": 6,
+                  "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274",
+                  "status": "current",
+                  "excerpt": "  reserve(token: string, quantity: number) {\n    const previous = this.receipts.get(token);\n    if (previous) return previous;",
+                  "truncated": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "explicit",
+      "state": "completed",
+      "submittedTurnRequests": 1,
+      "allowedTools": [
+        "read_knowledge",
+        "get_knowledge_status",
+        "search_knowledge"
+      ],
+      "mcpCalls": [
+        {
+          "tool": "get_knowledge_status",
+          "status": "completed"
+        },
+        {
+          "tool": "search_knowledge",
+          "status": "completed"
+        },
+        {
+          "tool": "read_knowledge",
+          "status": "completed"
+        },
+        {
+          "tool": "read_knowledge",
+          "status": "completed"
+        }
+      ],
+      "observedTokens": 26502,
+      "elapsedMs": 31019,
+      "promptSha256": "9a230a569f0421aec97ad5528fff8ff6afabc3166e7255984a88e309d1a7a17a",
+      "threadIdSha256": "74b2e8eb702869b539d678933eae21215b3c7addc7367ace63b1b9cfde76f69c",
+      "answers": [
+        "已实际调用 `get_knowledge_status`、`search_knowledge(query=\"预留\")`，并用 `read_knowledge` 读取两张相关卡片；均标记 `stale: false`，源码证据为 `current`。未运行源码、测试或构建，未修改文件。\n\n### 源码事实\n假设两次调用之间没有其他修改：\n- 首次 `reserve(token, 3)` 返回 `{ quantity: 3 }`，库存从 10 降至 **7**。\n- 第二次 `reserve(token, 7)` 返回**首次创建的同一个收据对象 `{ quantity: 3 }`**，库存仍为 **7**。\n\n依据：`src/reservations.ts:5–6` 先查 token，命中就直接返回；数量校验、库存校验和扣减都在其后。实现没有比较新旧数量，所以不同数量不会报冲突，也不会覆盖首次收据。知识卡 `reservation-idempotency` 与此一致。\n\n### 已记录的设计理由\n知识卡 `reservation-rationale`（revision 1，`kind: rationale`）记载：旧版售货终端离线重放时可能重算数量，但交易 token 不变；服务端以第一次成功收据为准，避免重放重复扣库存。\n\n这是**自编案例作者提供的设计理由**，不是仅凭源码推导出的历史事实。\n\n### 无法确认\n源码能证明上述行为，却不能独立证明旧终端的历史背景或该策略是否适合所有业务场景；证据哈希及 freshness 状态也不能证明设计理由的历史真实性。"
+      ],
+      "calls": [
+        {
+          "tool": "get_knowledge_status",
+          "arguments": {},
+          "status": "completed",
+          "result": [
+            {
+              "schemaVersion": 1,
+              "repository": {
+                "id": "t21-reservations",
+                "sourceRevision": "self-authored-v1"
+              },
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "cards": [
+                {
+                  "id": "reservation-idempotency",
+                  "revision": 1,
+                  "stale": false
+                },
+                {
+                  "id": "reservation-rationale",
+                  "revision": 1,
+                  "stale": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "search_knowledge",
+          "arguments": {
+            "query": "预留"
+          },
+          "status": "completed",
+          "result": [
+            {
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "results": [
+                {
+                  "id": "reservation-idempotency",
+                  "title": "预留的幂等 token 优先于数量验证",
+                  "revision": 1,
+                  "kind": "fact",
+                  "score": 97
+                },
+                {
+                  "id": "reservation-rationale",
+                  "title": "预留重试兼容的人工设计理由",
+                  "revision": 1,
+                  "kind": "rationale",
+                  "score": 97
+                }
+              ],
+              "freshness": "Call read_knowledge to verify source evidence"
+            }
+          ]
+        },
+        {
+          "tool": "read_knowledge",
+          "arguments": {
+            "id": "reservation-idempotency"
+          },
+          "status": "completed",
+          "result": [
+            {
+              "card": {
+                "id": "reservation-idempotency",
+                "revision": 1,
+                "title": "预留的幂等 token 优先于数量验证",
+                "kind": "fact",
+                "body": "reserve 先查 token 的已有收据，再验证数量和库存。重复 token 直接返回同一收据，不再扣库存；即使后续 quantity 为 0，也不会走 quantity 验证。",
+                "tags": ["预留", "reserve", "token"],
+                "scope": ["src/reservations.ts"],
+                "evidence": [
+                  {
+                    "path": "src/reservations.ts",
+                    "startLine": 4,
+                    "endLine": 12,
+                    "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274"
+                  }
+                ]
+              },
+              "repository": {
+                "id": "t21-reservations",
+                "sourceRevision": "self-authored-v1"
+              },
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "stale": false,
+              "evidence": [
+                {
+                  "path": "src/reservations.ts",
+                  "startLine": 4,
+                  "endLine": 12,
+                  "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274",
+                  "status": "current",
+                  "excerpt": "  reserve(token: string, quantity: number) {\n    const previous = this.receipts.get(token);\n    if (previous) return previous;\n    if (!Number.isInteger(quantity) || quantity <= 0) throw new Error('quantity');\n    if (quantity > this.remaining) throw new Error('stock');\n    const receipt = { quantity };\n    this.remaining -= quantity;\n    this.receipts.set(token, receipt);\n    return receipt;",
+                  "truncated": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "read_knowledge",
+          "arguments": {
+            "id": "reservation-rationale"
+          },
+          "status": "completed",
+          "result": [
+            {
+              "card": {
+                "id": "reservation-rationale",
+                "revision": 1,
+                "title": "预留重试兼容的人工设计理由",
+                "kind": "rationale",
+                "body": "自编案例作者提供的设计理由（不是从源码推导出的历史事实）：旧版售货终端离线重放时可能重算数量，但交易 token 不变；服务端以第一次成功收据为准，避免重放重复扣库存。当前实现对应所引源码，但源码哈希不能独立证明这段历史理由。",
+                "tags": ["预留", "重试", "设计理由"],
+                "scope": ["src/reservations.ts"],
+                "evidence": [
+                  {
+                    "path": "src/reservations.ts",
+                    "startLine": 4,
+                    "endLine": 6,
+                    "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274"
+                  }
+                ]
+              },
+              "repository": {
+                "id": "t21-reservations",
+                "sourceRevision": "self-authored-v1"
+              },
+              "snapshotRevision": "54637ca416ea8997623a5058011b977ccdfca8310de6817030f27ebe434fefd1",
+              "stale": false,
+              "evidence": [
+                {
+                  "path": "src/reservations.ts",
+                  "startLine": 4,
+                  "endLine": 6,
+                  "sha256": "7bd6a1ec4f6f0ea06f6861ebbcb3d664c61471e76db392f30665de48a42bd274",
+                  "status": "current",
+                  "excerpt": "  reserve(token: string, quantity: number) {\n    const previous = this.receipts.get(token);\n    if (previous) return previous;",
+                  "truncated": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "reuse",
+      "state": "completed",
+      "submittedTurnRequests": 1,
+      "allowedTools": [
+        "search_knowledge",
+        "get_knowledge_status",
+        "read_knowledge"
+      ],
+      "mcpCalls": [],
+      "observedTokens": 5881,
+      "elapsedMs": 14776,
+      "promptSha256": "b88b21f966047ccf34e3cad900d0bb9661b20a1980c7ee1f09868e6a4a9f79c9",
+      "threadIdSha256": "b877b27ab4ec780d15d2ae672ca11ef344e34ba23bf81b193d009318af69fc13",
+      "answers": [
+        "**会返回原收据 `{ quantity: 3 }`，不会抛出 `quantity` 错误。**\n\n**源码事实：**\n- `reserve` 首先执行 `this.receipts.get(token)`。\n- 同一个 token 已成功预留 3，因此能取得之前保存的收据对象。\n- 随后的 `if (previous) return previous;` 直接返回该对象，数量校验尚未执行。\n- 所以此次传入的 `0` 不会被校验，也不会再次扣减 `remaining`。\n\n**设计理由：**\n- 这一执行顺序体现了“已有 token 优先复用原结果”的行为，可理解为幂等处理。\n- 但源码没有注释或设计记录，无法确认作者为何选择让收据复用优先于参数校验；上述理由只是推断。\n\n以上仅依据所提供源码静态判断，未运行代码、测试或构建，也未修改文件。"
+      ],
+      "calls": []
+    }
+  ],
+  "sourceAndStoresUnchanged": true,
+  "date": "2026-12-05",
+  "independentThreads": 4,
+  "limitations": [
+    "One sample per arm, fixed order, supplied source text",
+    "Windows and Linux use different exact CLI versions; not an inter-platform causal comparison",
+    "Successful natural retrieval in one arm does not guarantee routine or cross-session retrieval",
+    "Provider internal requests and billing not independently audited"
+  ]
+}

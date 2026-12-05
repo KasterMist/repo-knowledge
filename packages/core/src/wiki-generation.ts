@@ -87,12 +87,21 @@ export function validateGeneratedWiki(
   z.int().min(1).max(8).parse(maxPages);
   if (Buffer.byteLength(JSON.stringify(output), 'utf8') > 64 * 1024)
     throw new KnowledgeError('WIKI_OUTPUT_LIMIT', 'Wiki output exceeds 64 KiB');
-  const result = generatedWikiSchema.parse(output);
-  const cards = validateGeneratedPages(packet, {
-    packetRevision: result.packetRevision,
-    pages: result.pages,
-  });
-  return transformWiki(result, cards, packet.language, maxPages);
+  try {
+    const result = generatedWikiSchema.parse(output);
+    const cards = validateGeneratedPages(packet, {
+      packetRevision: result.packetRevision,
+      pages: result.pages,
+    });
+    return transformWiki(result, cards, packet.language, maxPages);
+  } catch (error) {
+    if (error instanceof z.ZodError)
+      throw new KnowledgeError(
+        'WIKI_OUTPUT_INVALID',
+        'Generated Wiki does not match the required output contract; no candidate saved',
+      );
+    throw error;
+  }
 }
 function transformWiki(
   result: z.infer<typeof generatedWikiSchema>,

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "five self-authored production core modules; static source only",
+  "files": [
+    {
+      "path": "src/store.ts",
+      "sha256": "1a3d168ca9cc7d8bb6d0bde84597cb5a0bf53b62a2a38bde627ba1a91f55627d",
+      "bytes": 9291,
+      "lines": 286
+    },
+    {
+      "path": "src/wiki-generation.ts",
+      "sha256": "bba8b68a07fefe723557eb2055ec884aeb6c74f2c266741ae32093de9debc25f",
+      "bytes": 18130,
+      "lines": 546
+    },
+    {
+      "path": "src/wiki-reader.ts",
+      "sha256": "5d89e91f33a8637abc25e5e66f26ebc84ece65ac55edcee4d7572c2822250d6b",
+      "bytes": 10794,
+      "lines": 319
+    },
+    {
+      "path": "src/wiki-transactions.ts",
+      "sha256": "233a10749d92c87e6f4c13d58abeb8b18831f3e5649094093c18ab26f6b8d239",
+      "bytes": 6431,
+      "lines": 191
+    },
+    {
+      "path": "src/wiki.ts",
+      "sha256": "968eb2083e3938d5ea5145114f1d1ba98dbbcdddce2aa4d6db34b6395a778170",
+      "bytes": 8869,
+      "lines": 280
+    }
+  ],
+  "selectedBytes": 53515,
+  "coverageComplete": true,
+  "maxPages": 8,
+  "automaticRetries": 0,
+  "errorCode": "UNKNOWN",
+  "canonicalUnchanged": true,
+  "preparationRecheck": {
+    "preparationPassed": true,
+    "packetBytes": 56239,
+    "candidates": 0,
+    "modelRequests": 0
+  },
+  "outcome": "failed-no-candidate",
+  "failurePhase": "not captured in original attempt; not retrospectively inferred",
+  "modelUsage": "unknown for failed attempt; no valid generation receipt saved",
+  "sourceExecution": false,
+  "publication": false,
+  "limitations": [
+    "Five selected own-project modules, not a large business repository",
+    "No valid generated output available for content-quality scoring",
+    "No automatic retry after failed attempt",
+    "Offline preparation recheck makes zero model requests; it does not recreate the original failure"
+  ]
+}

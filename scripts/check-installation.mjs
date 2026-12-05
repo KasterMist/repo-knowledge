@@ -1,10 +1,16 @@
-import { mkdtemp, mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import {
+  installedExtension,
+  assertNewerVersion,
+} from './installation-state.mjs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-const [configuration, oldPackage, newPackage] = process.argv.slice(2);
+const [configuration, oldPackage, newPackage, mode = 'replacement'] =
+  process.argv.slice(2);
+assert.ok(['replacement', 'upgrade'].includes(mode));
 const config = JSON.parse(await readFile(configuration, 'utf8'));
 const base = await mkdtemp(join(tmpdir(), 'repo-knowledge-install-'));
 const profile = join(base, 'profile'),
@@ -69,20 +75,23 @@ const retained = async () => {
     assert.equal(digest(await readFile(x.path)), x.hash);
 };
 const binary = async () => {
-  const names = (await readdir(extensions)).filter((n) =>
-    n.startsWith('kastermist.repo-knowledge-'),
-  );
-  assert.equal(names.length, 1);
-  return digest(
-    await readFile(join(extensions, names[0], 'dist/extension.cjs')),
-  );
+  const { directory } = await installedExtension(extensions);
+  return digest(await readFile(join(directory, 'dist/extension.cjs')));
+};
+const installedVersion = async () => {
+  return (await installedExtension(extensions)).version;
 };
 invoke(['--install-extension', resolve(oldPackage), '--force']);
 await retained();
 const oldBinary = await binary();
+const oldVersion = await installedVersion();
 invoke(['--install-extension', resolve(newPackage), '--force']);
 await retained();
 const newBinary = await binary();
+const newVersion = await installedVersion();
+if (mode === 'upgrade') {
+  assertNewerVersion(oldVersion, newVersion);
+}
 assert.notEqual(oldBinary, newBinary);
 invoke(['--uninstall-extension', 'KasterMist.repo-knowledge']);
 await retained();
@@ -93,6 +102,7 @@ assert.doesNotMatch(
 invoke(['--install-extension', resolve(newPackage), '--force']);
 await retained();
 assert.equal(await binary(), newBinary);
+assert.equal(await installedVersion(), newVersion);
 const result = {
   schemaVersion: 1,
   platform: process.platform,
@@ -105,7 +115,10 @@ const result = {
   reinstalled: true,
   externalKnowledgeUnchanged: true,
   userSettingsUnchanged: true,
-  sameProductVersionReplacement: true,
+  oldVersion,
+  newVersion,
+  sameProductVersionReplacement: oldVersion === newVersion,
+  newerVersionUpgrade: mode === 'upgrade',
   modelRequests: 0,
   activationTested: false,
 };

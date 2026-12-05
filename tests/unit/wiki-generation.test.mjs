@@ -22,6 +22,15 @@ import { wikiHtml } from '../../packages/vscode-extension/dist/wiki-view.js';
 import { fixture } from '../helpers.mjs';
 
 const code = (expected) => (error) => error.code === expected;
+test('malformed model Wiki output has a fixed classification without disclosing response text', () => {
+  assert.throws(
+    () =>
+      validateGeneratedWiki({}, { privateResponseText: 'must-not-leak' }, 2),
+    (error) =>
+      error.code === 'WIKI_OUTPUT_INVALID' &&
+      !error.message.includes('must-not-leak'),
+  );
+});
 const output = (packet) => ({
   packetRevision: packet.packetRevision,
   pages: [
